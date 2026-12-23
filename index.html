@@ -470,10 +470,13 @@
         </div>
         <div class="row-item" id="adsterraNativeBox" style="flex-direction:column;align-items:stretch;gap:8px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
-            <strong>Featured Native Spot</strong>
-            <small style="opacity:0.72;">Adsterra</small>
+            <strong>Sponsored</strong>
+            <small style="opacity:0.72;">Visit Sponsor</small>
           </div>
-          <div id="container-869c92234d600d2a104844bdd72990c6"></div>
+          <div id="container-869c92234d600d2a104844bdd72990c6">
+            <script async fetchpriority="high" data-cfasync="false" src="https://bicea.org/21/869c92234d600d2a104844bdd72990c6"></script>
+            <div id="container-869c92234d600d2a104844bdd72990c6"></div>
+          </div>
         </div>
         <div id="adsBox"></div>
         <div id="adMsg" class="notice" style="display:none;"></div>
@@ -896,7 +899,7 @@
 
     const chatStream = document.getElementById("chatStream");
     let chatTimer = null;
-    const handles = ["kai","zara","mika","dev","sol","tomas","hana","omar","nina","leo"];
+    const handles = ["kai","mike","julie","joshua","mike","elizabeth","jack","zara","mika","dev","sol","tomas","hana","omar","nina","leo"];
     function pushChat(who, txt) {
       const u = db.users[db.sessionUser];
       if (!u?.settings?.chat) return;
