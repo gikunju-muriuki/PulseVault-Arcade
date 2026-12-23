@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -7,20 +7,37 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
-      --bg-app: #192438;
+      --bg-app: #d8f0f5;
       --bg-cream: #fff3d6;
       --bg-cream-2: #f5dfae;
+      --bg-surface: rgba(255, 246, 224, 0.96);
+      --bg-subtle: rgba(244, 224, 182, 0.92);
+      --bg-elevated: rgba(232, 203, 148, 0.96);
+      --text-primary: #2c1d11;
+      --text-secondary: #6b4e35;
+      --ink-dark: #2c1d11;
+      --border-color: rgba(130, 82, 34, 0.32);
+      --accent-gold: #ffbe2e;
+      --accent-pink: #ff3b7f;
+      --accent-cyan: #22d3ee;
+      --accent-lime: #5be338;
+      --game-sky-top: #cdebf2;
+      --game-sky-bot: #fff4dc;
+      --game-grid: rgba(130, 82, 34, 0.08);
+      --game-player: #0284c7;
+      --game-target: #f59e0b;
+      --game-bonus: #10b981;
+      --game-hazard: #ef4444;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #192438;
       --bg-surface: rgba(24, 18, 54, 0.92);
       --bg-subtle: rgba(45, 32, 92, 0.88);
       --bg-elevated: rgba(74, 52, 138, 0.94);
       --text-primary: #fff8eb;
       --text-secondary: #cbbde8;
-      --ink-dark: #2c1d11;
       --border-color: rgba(255, 224, 150, 0.35);
-      --accent-gold: #ffbe2e;
-      --accent-pink: #ff3b7f;
-      --accent-cyan: #22d3ee;
-      --accent-lime: #5be338;
       --game-sky-top: #120d2d;
       --game-sky-bot: #1f174d;
       --game-grid: rgba(255, 210, 110, 0.07);
@@ -28,19 +45,6 @@
       --game-target: #ffbe2e;
       --game-bonus: #34d399;
       --game-hazard: #ff4757;
-    }
-
-    [data-theme="light"] {
-      --bg-app: #d8f0f5;
-      --bg-surface: rgba(255, 246, 224, 0.96);
-      --bg-subtle: rgba(244, 224, 182, 0.92);
-      --bg-elevated: rgba(232, 203, 148, 0.96);
-      --text-primary: #2c1d11;
-      --text-secondary: #6b4e35;
-      --border-color: rgba(130, 82, 34, 0.32);
-      --game-sky-top: #cdebf2;
-      --game-sky-bot: #fff4dc;
-      --game-grid: rgba(130, 82, 34, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -81,8 +85,8 @@
     .auth-screen {
       position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 18px;
       background:
-        repeating-linear-gradient(45deg, rgba(255,190,46,0.08) 0 18px, transparent 18px 36px),
-        linear-gradient(180deg, #253b6e 0%, #17143b 100%);
+        repeating-linear-gradient(45deg, rgba(255,190,46,0.12) 0 18px, transparent 18px 36px),
+        linear-gradient(180deg, #cdebf2 0%, #fff4dc 100%);
     }
     .auth-board {
       position: relative; width: min(430px, 100%);
@@ -105,6 +109,85 @@
     }
     .tab-panel .input { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-color); }
 
+    /* Arcade File Picker (Signup + Profile) */
+    .file-picker {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 14px;
+      border: 2px solid #2c1d11;
+      border-bottom-width: 4px;
+      background: var(--bg-cream);
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .file-picker:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .file-picker input[type="file"] {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      cursor: pointer;
+      width: 100%;
+      height: 100%;
+    }
+    .file-picker-btn {
+      flex-shrink: 0;
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 2px solid #2c1d11;
+      background: linear-gradient(180deg, #ffe066, #f59e0b);
+      color: #2c1d11;
+      font-weight: 900;
+      font-size: 0.8rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .file-picker-name {
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: #5c3d22;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Arcade Select (Chat Pace) */
+    .select-wrap { position: relative; display: inline-block; width: 162px; }
+    .select-wrap::after {
+      content: "\f078";
+      font-family: "Font Awesome 6 Free";
+      font-weight: 900;
+      position: absolute;
+      right: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      pointer-events: none;
+      color: var(--ink-dark);
+      font-size: 0.78rem;
+    }
+    .arcade-select {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 100%;
+      padding: 9px 34px 9px 12px;
+      border-radius: 12px;
+      border: 2px solid #2c1d11;
+      border-bottom-width: 4px;
+      background: linear-gradient(180deg, #fff8e6, #f5dfae);
+      color: var(--ink-dark);
+      font-weight: 900;
+      font-size: 0.88rem;
+      cursor: pointer;
+      outline: none;
+    }
+    .arcade-select:active { transform: translateY(2px); border-bottom-width: 2px; }
+    .arcade-select option { background: #fff3d6; color: #2c1d11; font-weight: 800; }
+
     /* Shell */
     .app-shell { display: none; position: fixed; inset: 0; }
     .app-shell.active { display: block; }
@@ -114,11 +197,13 @@
 
     #tabStage {
       display: none; position: fixed; inset: 0; padding: 76px 18px 86px; overflow-y: auto;
+      background: linear-gradient(180deg, #cdebf2 0%, #fff4dc 100%);
+    }
+    [data-theme="dark"] #tabStage {
       background:
         radial-gradient(circle at 80% 10%, rgba(255, 59, 127, 0.16), transparent 45%),
         linear-gradient(180deg, #161233 0%, #23194d 100%);
     }
-    [data-theme="light"] #tabStage { background: linear-gradient(180deg, #cdebf2 0%, #fff4dc 100%); }
     #tabStage.active { display: block; }
     .tab-panel {
       max-width: 780px; margin: 0 auto;
@@ -153,18 +238,34 @@
     }
     .usher-tip.show { display: inline-flex; }
 
-    /* Joystick & Dash */
+    /* Joystick, D-Pad & Dash */
     .joystick-wrap {
       position: fixed; right: 22px; bottom: 84px; z-index: 30;
-      width: 126px; height: 126px; border-radius: 50%;
-      background: rgba(255, 243, 214, 0.14); border: 3px solid rgba(255, 190, 46, 0.65);
+      width: var(--joy-size, 126px); height: var(--joy-size, 126px); border-radius: 50%;
+      background: rgba(255, 243, 214, 0.28); border: 3px solid rgba(44, 29, 17, 0.55);
       touch-action: none; display: grid; place-items: center;
     }
     .joystick-knob {
-      width: 54px; height: 54px; border-radius: 50%;
+      width: calc(var(--joy-size, 126px) * 0.43); height: calc(var(--joy-size, 126px) * 0.43); border-radius: 50%;
       background: linear-gradient(180deg, #ffe066, #f59e0b); border: 3px solid #2c1d11;
       box-shadow: 0 4px 0 #2c1d11; transform: translate(0, 0); pointer-events: none;
+      transition: transform 0.14s cubic-bezier(0.2, 0.9, 0.3, 1.1);
     }
+    .joystick-wrap.dragging .joystick-knob { transition: none; }
+
+    .dpad-wrap {
+      position: fixed; right: 22px; bottom: 84px; z-index: 30;
+      display: none; grid-template-columns: repeat(3, 46px); grid-template-rows: repeat(3, 46px); gap: 4px;
+      touch-action: none;
+    }
+    .dpad-wrap.active { display: grid; }
+    .dpad-btn {
+      border: 2px solid #2c1d11; border-bottom-width: 4px; border-radius: 12px;
+      background: linear-gradient(180deg, #fff8e6, #f5dfae); color: #2c1d11;
+      font-weight: 900; font-size: 1rem; display: grid; place-items: center; cursor: pointer;
+    }
+    .dpad-btn:active, .dpad-btn.pressed { background: #ffbe2e; transform: translateY(2px); border-bottom-width: 2px; }
+
     .dash-btn { position: fixed; right: 162px; bottom: 108px; z-index: 30; width: 72px; height: 72px; border-radius: 50%; }
 
     /* Bottom-Left Fading Chat */
@@ -184,9 +285,10 @@
       background: rgba(24, 18, 54, 0.72); border: 1.5px solid rgba(255, 190, 46, 0.35);
       font-size: 0.82rem; color: #fff8eb; transition: opacity 0.9s ease, transform 0.9s ease;
     }
-    [data-theme="light"] .chat-line { background: rgba(255, 243, 214, 0.88); color: #2c1d11; }
+    [data-theme="light"] .chat-line { background: rgba(255, 243, 214, 0.9); color: #2c1d11; border-color: rgba(44, 29, 17, 0.25); }
     .chat-line.fading { opacity: 0; transform: translateY(-8px); }
-    .chat-user { color: var(--accent-gold); font-weight: 900; margin-right: 6px; }
+    .chat-user { color: #d97706; font-weight: 900; margin-right: 6px; }
+    [data-theme="dark"] .chat-user { color: var(--accent-gold); }
     .chat-composer { display: flex; gap: 6px; pointer-events: auto; }
     .chat-composer input {
       flex: 1; padding: 8px 12px; border-radius: 999px;
@@ -237,6 +339,7 @@
       padding: 12px; border-radius: 14px; border: 2px solid var(--border-color);
       background: var(--bg-subtle); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
+    .range-input { accent-color: #f59e0b; width: 130px; cursor: pointer; }
     .notice { padding: 10px 12px; border-radius: 12px; font-weight: 800; font-size: 0.84rem; margin-top: 10px; border: 2px solid #2c1d11; }
     .notice.ok { background: #dcfce7; color: #14532d; }
     .notice.err { background: #ffe4e6; color: #881337; }
@@ -254,7 +357,14 @@
         <div class="field"><label for="suUser">Username</label><input id="suUser" class="input" required minlength="3" maxlength="20" placeholder="e.g. pulse_ace" /></div>
         <div class="field"><label for="suPass">Password</label><input id="suPass" class="input" type="password" required minlength="6" placeholder="Min 6 chars" /></div>
         <div class="field"><label for="suPass2">Confirm Password</label><input id="suPass2" class="input" type="password" required minlength="6" placeholder="Repeat password" /></div>
-        <div class="field"><label for="suAvatar">Avatar (optional)</label><input id="suAvatar" class="input" type="file" accept="image/*" /></div>
+        <div class="field">
+          <label for="suAvatar">Avatar (optional)</label>
+          <div class="file-picker">
+            <input id="suAvatar" type="file" accept="image/*" />
+            <span class="file-picker-btn"><i class="fa-solid fa-image"></i> Choose File</span>
+            <span class="file-picker-name" id="suAvatarName">No file chosen</span>
+          </div>
+        </div>
         <button class="arcade-btn btn-gold" style="width:100%;" type="submit"><i class="fa-solid fa-play"></i> Create &amp; Enter</button>
       </form>
       <form id="signinForm" style="display:none;">
@@ -308,6 +418,17 @@
       <div id="joystickWrap" class="joystick-wrap" aria-label="Joystick">
         <div id="joystickKnob" class="joystick-knob"></div>
       </div>
+      <div id="dpadWrap" class="dpad-wrap" aria-label="Directional Buttons">
+        <div></div>
+        <button type="button" class="dpad-btn" data-dir="up" aria-label="Up"><i class="fa-solid fa-caret-up"></i></button>
+        <div></div>
+        <button type="button" class="dpad-btn" data-dir="left" aria-label="Left"><i class="fa-solid fa-caret-left"></i></button>
+        <div style="display:grid;place-items:center;opacity:0.45;font-size:0.75rem;"><i class="fa-solid fa-circle"></i></div>
+        <button type="button" class="dpad-btn" data-dir="right" aria-label="Right"><i class="fa-solid fa-caret-right"></i></button>
+        <div></div>
+        <button type="button" class="dpad-btn" data-dir="down" aria-label="Down"><i class="fa-solid fa-caret-down"></i></button>
+        <div></div>
+      </div>
     </section>
 
     <section id="tabStage">
@@ -347,6 +468,13 @@
             <button type="button" class="arcade-btn btn-gold" id="copyRef">Copy</button>
           </div>
         </div>
+        <div class="row-item" id="adsterraNativeBox" style="flex-direction:column;align-items:stretch;gap:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>Featured Native Spot</strong>
+            <small style="opacity:0.72;">Adsterra</small>
+          </div>
+          <div id="container-869c92234d600d2a104844bdd72990c6"></div>
+        </div>
         <div id="adsBox"></div>
         <div id="adMsg" class="notice" style="display:none;"></div>
       </div>
@@ -364,13 +492,24 @@
         <div class="row-item"><span>Dark Arena</span><button type="button" class="arcade-btn btn-gold" id="swTheme">Toggle</button></div>
         <div class="row-item"><span>Live Chat</span><button type="button" class="arcade-btn btn-gold" id="swChat">Toggle</button></div>
         <div class="row-item"><span>Sound FX</span><button type="button" class="arcade-btn btn-gold" id="swSound">Toggle</button></div>
+        <div class="row-item"><span>Control Mode</span><button type="button" class="arcade-btn btn-cyan" id="swControlMode">Joystick</button></div>
+        <div class="row-item">
+          <span>Joystick Size <small id="lblJoySize" style="opacity:0.75;">126px</small></span>
+          <input id="rngJoySize" class="range-input" type="range" min="92" max="172" step="2" value="126" />
+        </div>
+        <div class="row-item">
+          <span>Sensitivity <small id="lblJoySens" style="opacity:0.75;">1.0x</small></span>
+          <input id="rngJoySens" class="range-input" type="range" min="0.6" max="1.8" step="0.1" value="1.0" />
+        </div>
         <div class="row-item">
           <span>Chat Pace</span>
-          <select id="selPace" class="input" style="width:140px;">
-            <option value="calm">Calm</option>
-            <option value="natural" selected>Natural</option>
-            <option value="fast">Fast</option>
-          </select>
+          <div class="select-wrap">
+            <select id="selPace" class="arcade-select">
+              <option value="calm">Calm</option>
+              <option value="natural" selected>Natural</option>
+              <option value="fast">Fast</option>
+            </select>
+          </div>
         </div>
       </div>
 
@@ -382,7 +521,14 @@
           </div>
           <button type="button" class="arcade-btn btn-pink" id="btnLogout">Sign Out</button>
         </div>
-        <div class="field"><label for="pfAvatar">Avatar</label><input id="pfAvatar" class="input" type="file" accept="image/*" /></div>
+        <div class="field">
+          <label for="pfAvatar">Avatar</label>
+          <div class="file-picker">
+            <input id="pfAvatar" type="file" accept="image/*" />
+            <span class="file-picker-btn"><i class="fa-solid fa-image"></i> Choose File</span>
+            <span class="file-picker-name" id="pfAvatarName">No file chosen</span>
+          </div>
+        </div>
         <form id="passForm">
           <div class="field"><label for="pfPass1">New Password</label><input id="pfPass1" class="input" type="password" minlength="6" required /></div>
           <div class="field"><label for="pfPass2">Confirm Password</label><input id="pfPass2" class="input" type="password" minlength="6" required /></div>
@@ -426,8 +572,8 @@
       return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
     }
     function loadDb() {
-      try { return { users: {}, sessionUser: null, seenNewsIds: [], pendingAds: {}, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
-      catch { return { users: {}, sessionUser: null, seenNewsIds: [], pendingAds: {} }; }
+      try { return { users: {}, sessionUser: null, seenNewsIds: [], pendingAds: {}, chatDeck: [], ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+      catch { return { users: {}, sessionUser: null, seenNewsIds: [], pendingAds: {}, chatDeck: [] }; }
     }
     let db = loadDb();
     function flushDb() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
@@ -441,7 +587,7 @@
     function withdrawalGoal(ath) { return Number((BASE_GOAL + Math.pow(Math.max(0, ath), 1.35) * 3.2).toFixed(2)); }
     function athReward(newAth, prevAth) {
       const delta = Math.max(1, newAth - prevAth);
-      return Number((delta * Math.max(0.004, 0.06 / (1 + newAth * 0.22))).toFixed(2));
+      return Number(Math.max(0.05, delta * Math.max(0.012, 0.08 / (1 + newAth * 0.16))).toFixed(2));
     }
 
     let actx = null;
@@ -473,25 +619,41 @@
     const signupForm = document.getElementById("signupForm");
     const signinForm = document.getElementById("signinForm");
 
-    document.getElementById("tabSignup").onclick = () => { sfx.click(); signupForm.style.display="block"; signinForm.style.display="none"; document.getElementById("tabSignup").classList.add("active"); document.getElementById("tabSignin").classList.remove("active"); };
-    document.getElementById("tabSignin").onclick = () => { sfx.click(); signupForm.style.display="none"; signinForm.style.display="block"; document.getElementById("tabSignin").classList.add("active"); document.getElementById("tabSignup").classList.remove("active"); };
+    document.getElementById("suAvatar").onchange = e => {
+      document.getElementById("suAvatarName").textContent = e.target.files[0]?.name || "No file chosen";
+    };
+    document.getElementById("pfAvatar").onchange = async e => {
+      const f = e.target.files[0];
+      document.getElementById("pfAvatarName").textContent = f?.name || "No file chosen";
+      const d = await readFile(f);
+      if (d) { db.users[db.sessionUser].avatar = d; flushDb(); syncHud(); }
+    };
+
+    document.getElementById("tabSignup").onclick = () => { sfx.click(); authMsg.style.display="none"; signupForm.style.display="block"; signinForm.style.display="none"; document.getElementById("tabSignup").classList.add("active"); document.getElementById("tabSignin").classList.remove("active"); };
+    document.getElementById("tabSignin").onclick = () => { sfx.click(); authMsg.style.display="none"; signupForm.style.display="none"; signinForm.style.display="block"; document.getElementById("tabSignin").classList.add("active"); document.getElementById("tabSignup").classList.remove("active"); };
 
     function readFile(f) { return new Promise(res => { if (!f) return res(""); const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(""); r.readAsDataURL(f); }); }
 
     signupForm.onsubmit = async e => {
       e.preventDefault();
+      authMsg.style.display = "none";
       const user = document.getElementById("suUser").value.trim().toLowerCase();
       const p1 = document.getElementById("suPass").value, p2 = document.getElementById("suPass2").value;
       if (p1 !== p2) { authMsg.textContent = "Passwords do not match."; authMsg.style.display="block"; return; }
       if (db.users[user]) { authMsg.textContent = "Username taken."; authMsg.style.display="block"; return; }
       const avatar = await readFile(document.getElementById("suAvatar").files[0]);
       const salt = crypto.randomUUID();
-      db.users[user] = { username: user, salt, passHash: await hashPass(p1, salt), avatar, balance: 0, ath: 0, payoutMethod: "paypal", payoutAddress: "", adClicks: {}, txs: [], usherShown: false, settings: { theme: "dark", chat: true, sound: true, pace: "natural" } };
+      db.users[user] = {
+        username: user, salt, passHash: await hashPass(p1, salt), avatar,
+        balance: 0, ath: 0, payoutMethod: "paypal", payoutAddress: "", adClicks: {}, txs: [], usherShown: false,
+        settings: { theme: "light", chat: true, sound: true, pace: "natural", controlMode: "joystick", joySize: 126, joySens: 1.0 }
+      };
       db.sessionUser = user; flushDb(); sfx.bonus(); bootSession();
     };
 
     signinForm.onsubmit = async e => {
       e.preventDefault();
+      authMsg.style.display = "none";
       const user = document.getElementById("siUser").value.trim().toLowerCase();
       const pw = document.getElementById("siPass").value;
       const u = db.users[user];
@@ -500,13 +662,28 @@
     };
 
     function setAvatar(el, u) { el.innerHTML = u.avatar ? `<img src="${u.avatar}" alt="" />` : esc(u.username.slice(0,2).toUpperCase()); }
-    function addTx(u, label, amt) { u.balance = Number(Math.max(0, u.balance + amt).toFixed(2)); u.txs.unshift({ label, amt, at: new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" }) }); u.txs = u.txs.slice(0, 14); }
+    function addTx(u, label, amt) {
+      const nextBal = Number(Math.max(0, Number(u.balance || 0) + Number(amt || 0)).toFixed(2));
+      const delta = Number((nextBal - Number(u.balance || 0)).toFixed(2));
+      u.balance = nextBal;
+      u.txs = Array.isArray(u.txs) ? u.txs : [];
+      u.txs.unshift({ label, amt: delta, at: new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" }) });
+      u.txs = u.txs.slice(0, 14);
+    }
     function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
     function isValidBtc(v) { return /^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(v); }
+
+    function ensureUserDefaults(u) {
+      u.balance = Number(u.balance || 0);
+      u.ath = Number(u.ath || 0);
+      u.txs = Array.isArray(u.txs) ? u.txs : [];
+      u.settings = Object.assign({ theme: "light", chat: true, sound: true, pace: "natural", controlMode: "joystick", joySize: 126, joySens: 1.0 }, u.settings || {});
+    }
 
     function syncHud() {
       const u = db.users[db.sessionUser];
       if (!u) return;
+      ensureUserDefaults(u);
       document.documentElement.setAttribute("data-theme", u.settings.theme);
       document.getElementById("hudUser").textContent = u.username;
       document.getElementById("profName").textContent = u.username;
@@ -534,9 +711,34 @@
       document.getElementById("chatOverlay").style.display = u.settings.chat ? "flex" : "none";
       document.getElementById("selPace").value = u.settings.pace;
 
+      // Joystick / D-Pad settings
+      const useButtons = u.settings.controlMode === "buttons";
+      document.getElementById("swControlMode").textContent = useButtons ? "Buttons" : "Joystick";
+      document.getElementById("joystickWrap").style.display = useButtons ? "none" : "grid";
+      document.getElementById("dpadWrap").classList.toggle("active", useButtons);
+      document.documentElement.style.setProperty("--joy-size", `${u.settings.joySize}px`);
+      document.getElementById("rngJoySize").value = u.settings.joySize;
+      document.getElementById("lblJoySize").textContent = `${u.settings.joySize}px`;
+      document.getElementById("rngJoySens").value = u.settings.joySens;
+      document.getElementById("lblJoySens").textContent = `${Number(u.settings.joySens).toFixed(1)}x`;
+
       document.getElementById("txList").innerHTML = u.txs.map(t =>
-        `<div class="row-item"><span>${esc(t.label)} <small style="opacity:0.7;">${t.at}</small></span><strong>${t.amt>=0?"+":""}$${t.amt.toFixed(2)}</strong></div>`
+        `<div class="row-item"><span>${esc(t.label)} <small style="opacity:0.7;">${t.at}</small></span><strong>${t.amt>=0?"+":""}$${Number(t.amt).toFixed(2)}</strong></div>`
       ).join("") || `<div style="opacity:0.7;">No transactions yet.</div>`;
+    }
+
+    let adsterraLoaded = false;
+    function loadAdsterraNative() {
+      if (adsterraLoaded) return;
+      const container = document.getElementById("container-869c92234d600d2a104844bdd72990c6");
+      if (!container) return;
+      adsterraLoaded = true;
+      const s = document.createElement("script");
+      s.async = true;
+      s.setAttribute("fetchpriority", "high");
+      s.setAttribute("data-cfasync", "false");
+      s.src = "https://bicea.org/21/869c92234d600d2a104844bdd72990c6";
+      container.appendChild(s);
     }
 
     function switchTab(tab) {
@@ -547,10 +749,10 @@
       if (tab === "play") {
         playStage.classList.add("active"); tabStage.classList.remove("active"); resizeCanvas();
       } else {
-        playStage.classList.remove("active"); tabStage.classList.add("active"); state.paused = true;
+        playStage.classList.remove("active"); tabStage.classList.add("active"); state.paused = true; cancelAnimationFrame(rafId);
         document.querySelectorAll(".tab-panel").forEach(p => p.style.display = "none");
         document.getElementById(`tab-${tab}`).style.display = "block";
-        if (tab === "bonuses") renderAds();
+        if (tab === "bonuses") { loadAdsterraNative(); renderAds(); }
         if (tab === "news") renderNews();
       }
     }
@@ -593,13 +795,22 @@
         btn.onclick = () => {
           const cur = getAdRecord(u, ad.id);
           if (cur.count >= AD_MAX_PER_DAY || (cur.lastAt && now - cur.lastAt < AD_COOLDOWN_MS)) return renderAds();
-          const w = window.open(ad.url, "_blank", "noopener,noreferrer");
-          const msg = document.getElementById("adMsg"); msg.style.display = "block";
-          if (!w) { msg.className="notice err"; msg.textContent="Popup blocked."; return; }
+          // Open synchronously inside user gesture; avoid false "popup blocked" on mobile/PWA webviews
+          let opened = false;
+          try {
+            const w = window.open(ad.url, "_blank", "noopener,noreferrer");
+            opened = Boolean(w);
+          } catch { opened = false; }
+          if (!opened) {
+            const a = document.createElement("a");
+            a.href = ad.url; a.target = "_blank"; a.rel = "noopener noreferrer";
+            document.body.appendChild(a); a.click(); a.remove();
+          }
           cur.count += 1; cur.lastAt = Date.now(); u.adClicks[ad.id] = cur;
-          db.pendingAds[u.username] = { adId: ad.id, reward: ad.reward, startedAt: Date.now() };
+          db.pendingAds[u.username] = { adId: ad.id, title: ad.title, reward: ad.reward, startedAt: Date.now() };
           flushDb(); renderAds(); sfx.click();
-          msg.className="notice ok"; msg.textContent="Stay on the partner tab for 6s. Next cycle unlocks in 1h.";
+          const msg = document.getElementById("adMsg"); msg.style.display = "block";
+          msg.className="notice ok"; msg.textContent="Partner spot opened. Stay for 6s, then return to claim.";
         };
         row.appendChild(btn); box.appendChild(row);
       });
@@ -607,15 +818,22 @@
 
     function checkAdReturn() {
       const name = db.sessionUser, pend = name && db.pendingAds?.[name];
-      if (!pend) return;
+      if (!pend || !db.users[name]) return;
       delete db.pendingAds[name];
-      const sec = (Date.now() - pend.startedAt) / 1000;
+      const sec = Math.max(0, (Date.now() - pend.startedAt) / 1000);
       const msg = document.getElementById("adMsg"); msg.style.display = "block";
-      if (sec >= 6) { addTx(db.users[name], "Ad reward", pend.reward); flushDb(); syncHud(); sfx.bonus(); msg.className="notice ok"; msg.textContent=`Verified (${sec.toFixed(1)}s) +$${pend.reward.toFixed(2)}.`; }
-      else { flushDb(); sfx.hit(); msg.className="notice err"; msg.textContent=`Returned in ${sec.toFixed(1)}s (<6s). Reward skipped.`; }
-      renderAds();
+      if (sec >= 6) {
+        addTx(db.users[name], `Ad reward (${pend.title || pend.adId})`, pend.reward);
+        flushDb(); syncHud(); sfx.bonus();
+        msg.className="notice ok"; msg.textContent=`Verified (${sec.toFixed(1)}s) +$${Number(pend.reward).toFixed(2)}.`;
+      } else {
+        flushDb(); sfx.hit();
+        msg.className="notice err"; msg.textContent=`Returned in ${sec.toFixed(1)}s (<6s). Reward skipped.`;
+      }
+      if (document.getElementById("tab-bonuses").style.display !== "none") renderAds();
     }
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkAdReturn(); });
+    window.addEventListener("focus", () => { if (document.visibilityState === "visible") checkAdReturn(); });
 
     document.getElementById("copyRef").onclick = async () => {
       const msg = document.getElementById("adMsg"); msg.style.display="block";
@@ -633,8 +851,22 @@
     document.getElementById("swTheme").onclick = () => { const u = db.users[db.sessionUser]; u.settings.theme = u.settings.theme === "dark" ? "light" : "dark"; flushDb(); syncHud(); sfx.click(); };
     document.getElementById("swChat").onclick = () => { const u = db.users[db.sessionUser]; u.settings.chat = !u.settings.chat; flushDb(); syncHud(); sfx.click(); };
     document.getElementById("swSound").onclick = () => { const u = db.users[db.sessionUser]; u.settings.sound = !u.settings.sound; flushDb(); syncHud(); tone(520,0.06); };
+    document.getElementById("swControlMode").onclick = () => {
+      const u = db.users[db.sessionUser];
+      u.settings.controlMode = u.settings.controlMode === "buttons" ? "joystick" : "buttons";
+      flushDb(); syncHud(); sfx.click();
+    };
+    document.getElementById("rngJoySize").oninput = e => {
+      const u = db.users[db.sessionUser];
+      u.settings.joySize = Number(e.target.value);
+      flushDb(); syncHud();
+    };
+    document.getElementById("rngJoySens").oninput = e => {
+      const u = db.users[db.sessionUser];
+      u.settings.joySens = Number(e.target.value);
+      flushDb(); syncHud();
+    };
     document.getElementById("selPace").onchange = e => { db.users[db.sessionUser].settings.pace = e.target.value; flushDb(); scheduleChat(); };
-    document.getElementById("pfAvatar").onchange = async e => { const d = await readFile(e.target.files[0]); if (d) { db.users[db.sessionUser].avatar = d; flushDb(); syncHud(); } };
     document.getElementById("passForm").onsubmit = async e => {
       e.preventDefault();
       const p1 = document.getElementById("pfPass1").value, p2 = document.getElementById("pfPass2").value;
@@ -644,6 +876,23 @@
       flushDb(); e.target.reset(); msg.className="notice ok"; msg.textContent="Password updated."; sfx.coin();
     };
     document.getElementById("btnLogout").onclick = () => { clearTimeout(chatTimer); db.sessionUser = null; flushDb(); location.reload(); };
+
+    // Non-repeating shuffled deck for chat messages
+    function refillChatDeck() {
+      const indices = CHAT_POOL.map((_, i) => i);
+      for (let i = indices.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [indices[i], indices[j]] = [indices[j], indices[i]];
+      }
+      db.chatDeck = indices;
+      flushDb();
+    }
+    function nextUniqueChatMessage() {
+      if (!Array.isArray(db.chatDeck) || db.chatDeck.length === 0) refillChatDeck();
+      const idx = db.chatDeck.pop();
+      flushDb();
+      return CHAT_POOL[idx] || CHAT_POOL[0];
+    }
 
     const chatStream = document.getElementById("chatStream");
     let chatTimer = null;
@@ -662,7 +911,10 @@
       clearTimeout(chatTimer);
       const pace = db.users[db.sessionUser]?.settings?.pace || "natural";
       const [lo, hi] = pace === "fast" ? [1500, 3400] : pace === "calm" ? [5500, 11000] : [2800, 6800];
-      chatTimer = setTimeout(() => { pushChat(handles[Math.floor(Math.random()*handles.length)], CHAT_POOL[Math.floor(Math.random()*CHAT_POOL.length)]); scheduleChat(); }, lo + Math.random()*(hi-lo));
+      chatTimer = setTimeout(() => {
+        pushChat(handles[Math.floor(Math.random()*handles.length)], nextUniqueChatMessage());
+        scheduleChat();
+      }, lo + Math.random()*(hi-lo));
     }
     document.getElementById("chatForm").onsubmit = e => {
       e.preventDefault(); const inp = document.getElementById("chatInput"); const txt = inp.value.trim(); if (!txt) return;
@@ -677,18 +929,27 @@
       const dist = Math.hypot(dx, dy);
       if (dist > maxR) { dx = (dx/dist)*maxR; dy = (dy/dist)*maxR; }
       joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
-      joyVec = { x: dx/maxR, y: dy/maxR };
+      const sens = Number(db.users[db.sessionUser]?.settings?.joySens || 1.0);
+      joyVec = { x: (dx/maxR) * sens, y: (dy/maxR) * sens };
     }
-    joyWrap.onpointerdown = e => { joyActiveId = e.pointerId; joyWrap.setPointerCapture(e.pointerId); updateJoy(e.clientX, e.clientY); };
+    joyWrap.onpointerdown = e => { joyActiveId = e.pointerId; joyWrap.classList.add("dragging"); joyWrap.setPointerCapture(e.pointerId); updateJoy(e.clientX, e.clientY); };
     joyWrap.onpointermove = e => { if (e.pointerId === joyActiveId) updateJoy(e.clientX, e.clientY); };
-    joyWrap.onpointerup = joyWrap.onpointercancel = () => { joyActiveId = null; joyVec = { x:0, y:0 }; joyKnob.style.transform = "translate(0,0)"; };
+    joyWrap.onpointerup = joyWrap.onpointercancel = () => { joyActiveId = null; joyWrap.classList.remove("dragging"); joyVec = { x:0, y:0 }; joyKnob.style.transform = "translate(0,0)"; };
+
+    const dpadState = { up: false, down: false, left: false, right: false };
+    document.querySelectorAll(".dpad-btn").forEach(btn => {
+      const dir = btn.dataset.dir;
+      const setPress = pressed => { dpadState[dir] = pressed; btn.classList.toggle("pressed", pressed); };
+      btn.onpointerdown = e => { e.preventDefault(); btn.setPointerCapture(e.pointerId); setPress(true); };
+      btn.onpointerup = btn.onpointercancel = () => setPress(false);
+    });
 
     function triggerDash() { if (!state.running || state.paused || state.dashCd > 0) return; state.dashTimer = 0.2; state.dashCd = 1.6; state.shield = 0.4; sfx.dash(); }
     document.getElementById("btnDash").onclick = triggerDash;
 
     const canvas = document.getElementById("gameCanvas"), ctx = canvas.getContext("2d");
     let rafId = null, lastTs = 0;
-    const state = { running:false, paused:false, score:0, earned:0, px:0, py:0, dashCd:0, dashTimer:0, shield:0, cores:[], hazards:[], particles:[], keys:{} };
+    const state = { running:false, paused:false, score:0, earned:0, px:0, py:0, vx:0, vy:0, dashCd:0, dashTimer:0, shield:0, trail:[], cores:[], hazards:[], particles:[], keys:{}, time:0 };
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -700,14 +961,14 @@
     window.addEventListener("keydown", e => { state.keys[e.key.toLowerCase()] = true; if (e.code === "Space") { e.preventDefault(); triggerDash(); } });
     window.addEventListener("keyup", e => { state.keys[e.key.toLowerCase()] = false; });
 
-    function spawnCore(bonus=false) { return { x:50+Math.random()*(window.innerWidth-100), y:-20, r:bonus?12:9, vy:bonus?155:115, bonus }; }
-    function spawnHazard(tier) { return { x:40+Math.random()*(window.innerWidth-80), y:-40, r:13+Math.min(9,tier*0.7), vy:150+tier*26+Math.random()*65, vx:(Math.random()-0.5)*(35+tier*15), tele:0.45 }; }
-    function burst(x, y, color) { for (let i=0;i<10;i++) { const a=Math.random()*Math.PI*2, sp=60+Math.random()*180; state.particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.45,color}); } }
+    function spawnCore(bonus=false) { return { x:50+Math.random()*(window.innerWidth-100), y:-20, r:bonus?12:9, vy:bonus?155:115, bonus, phase:Math.random()*Math.PI*2 }; }
+    function spawnHazard(tier) { return { x:40+Math.random()*(window.innerWidth-80), y:-40, r:13+Math.min(9,tier*0.7), vy:150+tier*26+Math.random()*65, vx:(Math.random()-0.5)*(35+tier*15), tele:0.45, spin:Math.random()*Math.PI*2 }; }
+    function burst(x, y, color) { for (let i=0;i<12;i++) { const a=Math.random()*Math.PI*2, sp=60+Math.random()*190; state.particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.48,color}); } }
 
     function startRun() {
       cancelAnimationFrame(rafId);
       const w = window.innerWidth, h = window.innerHeight;
-      Object.assign(state, { running:true, paused:false, score:0, earned:0, px:w*0.5, py:h*0.66, dashCd:0, dashTimer:0, shield:0.7, cores:[spawnCore(), spawnCore(), spawnCore(true)], hazards:[spawnHazard(1), spawnHazard(1), spawnHazard(1)], particles:[] });
+      Object.assign(state, { running:true, paused:false, score:0, earned:0, px:w*0.5, py:h*0.66, vx:0, vy:0, dashCd:0, dashTimer:0, shield:0.7, trail:[], cores:[spawnCore(), spawnCore(), spawnCore(true)], hazards:[spawnHazard(1), spawnHazard(1), spawnHazard(1)], particles:[], time:0 });
       document.getElementById("modalCard").classList.add("hidden");
       document.getElementById("hudScore").textContent = "0";
       const u = db.users[db.sessionUser];
@@ -724,7 +985,15 @@
     function finishRun() {
       state.running = false; cancelAnimationFrame(rafId); sfx.hit();
       const u = db.users[db.sessionUser];
-      if (state.score > u.ath) { const rew = athReward(state.score, u.ath); u.ath = state.score; state.earned = rew; addTx(u, `ATH ${u.ath}`, rew); flushDb(); syncHud(); }
+      ensureUserDefaults(u);
+      state.earned = 0;
+      if (state.score > u.ath) {
+        const rew = athReward(state.score, u.ath);
+        u.ath = state.score;
+        state.earned = rew;
+        addTx(u, `ATH ${u.ath}`, rew);
+      }
+      flushDb(); syncHud();
       document.getElementById("modalRibbon").textContent = `Run Over — ${state.score} pts`;
       document.getElementById("modalCopy").textContent = state.earned > 0 ? `New ATH! +$${state.earned.toFixed(2)} (goal now $${withdrawalGoal(u.ath).toFixed(0)}).` : `ATH stays ${u.ath}. Invites & partner spots boost faster than solo runs.`;
       document.getElementById("btnStartRun").innerHTML = `<i class="fa-solid fa-rotate-right"></i> Run Again`;
@@ -734,33 +1003,62 @@
     function loop(ts) {
       if (!state.running || state.paused) return;
       const dt = Math.min(0.05, (ts - lastTs)/1000); lastTs = ts;
+      state.time += dt;
       const w = window.innerWidth, h = window.innerHeight, tier = 1 + Math.floor(state.score/10);
       state.dashCd = Math.max(0, state.dashCd-dt); state.dashTimer = Math.max(0, state.dashTimer-dt); state.shield = Math.max(0, state.shield-dt);
 
+      const sens = Number(db.users[db.sessionUser]?.settings?.joySens || 1.0);
       let ix = joyVec.x, iy = joyVec.y;
-      if (state.keys["arrowleft"]||state.keys["a"]) ix -= 1;
-      if (state.keys["arrowright"]||state.keys["d"]) ix += 1;
-      if (state.keys["arrowup"]||state.keys["w"]) iy -= 1;
-      if (state.keys["arrowdown"]||state.keys["s"]) iy += 1;
+      if (dpadState.left || state.keys["arrowleft"]||state.keys["a"]) ix -= sens;
+      if (dpadState.right || state.keys["arrowright"]||state.keys["d"]) ix += sens;
+      if (dpadState.up || state.keys["arrowup"]||state.keys["w"]) iy -= sens;
+      if (dpadState.down || state.keys["arrowdown"]||state.keys["s"]) iy += sens;
+
       const mag = Math.hypot(ix, iy);
-      if (mag > 0.08) { const spd = state.dashTimer > 0 ? 920 : 390; state.px += (ix/mag)*Math.min(1,mag)*spd*dt; state.py += (iy/mag)*Math.min(1,mag)*spd*dt; }
-      state.px = Math.max(22, Math.min(w-22, state.px)); state.py = Math.max(22, Math.min(h-22, state.py));
+      const maxSpd = state.dashTimer > 0 ? 940 : 420;
+      let targetVx = 0, targetVy = 0;
+      if (mag > 0.1) {
+        const clamped = Math.min(1.4, mag);
+        targetVx = (ix/mag) * clamped * maxSpd;
+        targetVy = (iy/mag) * clamped * maxSpd;
+      }
+      // Smooth acceleration / inertia damping
+      const lerpFactor = 1 - Math.exp(-(state.dashTimer > 0 ? 24 : 14) * dt);
+      state.vx += (targetVx - state.vx) * lerpFactor;
+      state.vy += (targetVy - state.vy) * lerpFactor;
+      state.px += state.vx * dt;
+      state.py += state.vy * dt;
+      state.px = Math.max(22, Math.min(w-22, state.px));
+      state.py = Math.max(22, Math.min(h-22, state.py));
+
+      // Motion trail
+      state.trail.push({ x: state.px, y: state.py, life: state.dashTimer > 0 ? 0.28 : 0.16 });
+      if (state.trail.length > 18) state.trail.shift();
+
+      // Dash cooldown indicator
+      const dashBtn = document.getElementById("btnDash");
+      dashBtn.disabled = state.dashCd > 0;
+      dashBtn.textContent = state.dashCd > 0 ? state.dashCd.toFixed(1) : "DASH";
 
       const cs = getComputedStyle(document.documentElement), grad = ctx.createLinearGradient(0,0,0,h);
       grad.addColorStop(0, cs.getPropertyValue("--game-sky-top").trim()); grad.addColorStop(1, cs.getPropertyValue("--game-sky-bot").trim());
       ctx.fillStyle = grad; ctx.fillRect(0,0,w,h);
       ctx.strokeStyle = cs.getPropertyValue("--game-grid").trim();
+      const scrollY = (state.time * (38 + tier * 8)) % 64;
       for (let x=0;x<w;x+=64) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
-      for (let y=0;y<h;y+=64) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+      for (let y=scrollY-64;y<h;y+=64) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
 
       for (const c of state.cores) {
         c.y += (c.vy + tier*12)*dt;
-        ctx.fillStyle = cs.getPropertyValue(c.bonus ? "--game-bonus" : "--game-target").trim();
-        ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI*2); ctx.fill();
+        c.phase += dt * 5;
+        const pulse = 1 + Math.sin(c.phase) * 0.14;
+        const color = cs.getPropertyValue(c.bonus ? "--game-bonus" : "--game-target").trim();
+        ctx.fillStyle = color;
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r * pulse, 0, Math.PI*2); ctx.fill();
         if (Math.hypot(c.x-state.px, c.y-state.py) < c.r+16) {
           state.score += c.bonus ? 3 : 1;
           if (c.bonus) { state.shield = Math.max(state.shield, 1.3); sfx.bonus(); } else sfx.coin();
-          document.getElementById("hudScore").textContent = state.score; burst(c.x, c.y, ctx.fillStyle);
+          document.getElementById("hudScore").textContent = state.score; burst(c.x, c.y, color);
           Object.assign(c, spawnCore(Math.random()<0.16));
         } else if (c.y > h+25) Object.assign(c, spawnCore(Math.random()<0.16));
       }
@@ -768,9 +1066,16 @@
       while (state.hazards.length < Math.min(14, 3+tier)) state.hazards.push(spawnHazard(tier));
       for (const hz of state.hazards) {
         if (hz.tele > 0) { hz.tele -= dt; ctx.strokeStyle = cs.getPropertyValue("--game-hazard").trim(); ctx.setLineDash([4,4]); ctx.beginPath(); ctx.arc(hz.x, 30, hz.r, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]); continue; }
-        hz.x += hz.vx*dt; hz.y += hz.vy*dt;
+        hz.x += hz.vx*dt; hz.y += hz.vy*dt; hz.spin += dt * 6;
         if (hz.x < hz.r || hz.x > w-hz.r) hz.vx *= -1;
-        ctx.fillStyle = cs.getPropertyValue("--game-hazard").trim(); ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI*2); ctx.fill();
+        const hColor = cs.getPropertyValue("--game-hazard").trim();
+        ctx.save();
+        ctx.translate(hz.x, hz.y); ctx.rotate(hz.spin);
+        ctx.fillStyle = hColor;
+        ctx.beginPath(); ctx.arc(0, 0, hz.r, 0, Math.PI*2); ctx.fill();
+        ctx.strokeStyle = "#fff8eb"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(-hz.r*0.55, 0); ctx.lineTo(hz.r*0.55, 0); ctx.stroke();
+        ctx.restore();
         if (state.shield <= 0 && Math.hypot(hz.x-state.px, hz.y-state.py) < hz.r+12) { finishRun(); return; }
         if (hz.y > h+40) Object.assign(hz, spawnHazard(tier));
       }
@@ -778,11 +1083,27 @@
       for (let i=state.particles.length-1;i>=0;i--) {
         const p = state.particles[i]; p.x+=p.vx*dt; p.y+=p.vy*dt; p.life-=dt;
         if (p.life<=0) { state.particles.splice(i,1); continue; }
-        ctx.globalAlpha = Math.max(0, p.life/0.45); ctx.fillStyle = p.color; ctx.fillRect(p.x-2,p.y-2,4,4);
+        ctx.globalAlpha = Math.max(0, p.life/0.48); ctx.fillStyle = p.color; ctx.fillRect(p.x-2,p.y-2,4,4);
       }
       ctx.globalAlpha = 1;
-      if (state.shield > 0) { ctx.strokeStyle = cs.getPropertyValue("--game-bonus").trim(); ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(state.px,state.py,22,0,Math.PI*2); ctx.stroke(); }
-      ctx.fillStyle = cs.getPropertyValue("--game-player").trim(); ctx.beginPath(); ctx.arc(state.px,state.py,15,0,Math.PI*2); ctx.fill();
+
+      const pColor = cs.getPropertyValue("--game-player").trim();
+      for (let i=state.trail.length-1;i>=0;i--) {
+        const t = state.trail[i]; t.life -= dt;
+        if (t.life <= 0) { state.trail.splice(i,1); continue; }
+        ctx.globalAlpha = Math.max(0, t.life * 1.8);
+        ctx.fillStyle = state.dashTimer > 0 ? "#22d3ee" : pColor;
+        ctx.beginPath(); ctx.arc(t.x, t.y, 11 * (i / Math.max(1, state.trail.length)), 0, Math.PI*2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      if (state.shield > 0) {
+        ctx.strokeStyle = cs.getPropertyValue("--game-bonus").trim();
+        ctx.lineWidth=2.5;
+        ctx.beginPath(); ctx.arc(state.px,state.py,22 + Math.sin(state.time*14)*2,0,Math.PI*2); ctx.stroke();
+      }
+      ctx.fillStyle = pColor; ctx.beginPath(); ctx.arc(state.px,state.py,15,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle = "#fff8eb"; ctx.beginPath(); ctx.arc(state.px - 4, state.py - 4, 4, 0, Math.PI*2); ctx.fill();
       rafId = requestAnimationFrame(loop);
     }
 
