@@ -7,50 +7,40 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
   <style>
     :root {
-      --bg-app: #eef2f7;
-      --bg-surface: rgba(255, 255, 255, 0.92);
-      --bg-subtle: #e2e8f0;
-      --bg-elevated: #cbd5e1;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --border-color: rgba(15, 23, 42, 0.14);
-      --accent-primary: #2563eb;
-      --accent-secondary: #0d9488;
-      --accent-warm: #d97706;
-      --danger: #e11d48;
-      --success: #16a34a;
-      --game-sky-top: #e2e8f0;
-      --game-sky-bot: #f8fafc;
-      --game-grid: rgba(15, 23, 42, 0.06);
-      --game-player: #2563eb;
-      --game-target: #f59e0b;
-      --game-bonus: #10b981;
-      --game-hazard: #e11d48;
-      --radius-sm: 10px;
-      --radius-md: 14px;
-      --radius-lg: 20px;
+      --bg-app: #192438;
+      --bg-cream: #fff3d6;
+      --bg-cream-2: #f5dfae;
+      --bg-surface: rgba(24, 18, 54, 0.92);
+      --bg-subtle: rgba(45, 32, 92, 0.88);
+      --bg-elevated: rgba(74, 52, 138, 0.94);
+      --text-primary: #fff8eb;
+      --text-secondary: #cbbde8;
+      --ink-dark: #2c1d11;
+      --border-color: rgba(255, 224, 150, 0.35);
+      --accent-gold: #ffbe2e;
+      --accent-pink: #ff3b7f;
+      --accent-cyan: #22d3ee;
+      --accent-lime: #5be338;
+      --game-sky-top: #120d2d;
+      --game-sky-bot: #1f174d;
+      --game-grid: rgba(255, 210, 110, 0.07);
+      --game-player: #38bdf8;
+      --game-target: #ffbe2e;
+      --game-bonus: #34d399;
+      --game-hazard: #ff4757;
     }
 
-    [data-theme="dark"] {
-      --bg-app: #070a10;
-      --bg-surface: rgba(15, 23, 42, 0.84);
-      --bg-subtle: rgba(30, 41, 59, 0.85);
-      --bg-elevated: rgba(51, 65, 85, 0.9);
-      --text-primary: #f1f5f9;
-      --text-secondary: #94a3b8;
-      --border-color: rgba(148, 163, 184, 0.18);
-      --accent-primary: #38bdf8;
-      --accent-secondary: #2dd4bf;
-      --accent-warm: #fbbf24;
-      --danger: #fb7185;
-      --success: #4ade80;
-      --game-sky-top: #070b14;
-      --game-sky-bot: #0f172a;
-      --game-grid: rgba(56, 189, 248, 0.06);
-      --game-player: #38bdf8;
-      --game-target: #fbbf24;
-      --game-bonus: #34d399;
-      --game-hazard: #fb7185;
+    [data-theme="light"] {
+      --bg-app: #d8f0f5;
+      --bg-surface: rgba(255, 246, 224, 0.96);
+      --bg-subtle: rgba(244, 224, 182, 0.92);
+      --bg-elevated: rgba(232, 203, 148, 0.96);
+      --text-primary: #2c1d11;
+      --text-secondary: #6b4e35;
+      --border-color: rgba(130, 82, 34, 0.32);
+      --game-sky-top: #cdebf2;
+      --game-sky-bot: #fff4dc;
+      --game-grid: rgba(130, 82, 34, 0.08);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -58,601 +48,372 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: "Trebuchet MS", Inter, system-ui, sans-serif;
       background: var(--bg-app);
       color: var(--text-primary);
       user-select: none;
     }
+    :focus-visible { outline: 3px solid var(--accent-gold); outline-offset: 2px; }
 
-    :focus-visible {
-      outline: 2px solid var(--accent-primary);
-      outline-offset: 2px;
+    .arcade-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 2px solid #2c1d11; border-bottom-width: 5px; border-radius: 14px;
+      padding: 10px 16px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+      transition: transform 0.08s ease;
+    }
+    .arcade-btn:active:not(:disabled) { transform: translateY(3px); border-bottom-width: 2px; }
+    .arcade-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-gold { background: linear-gradient(180deg, #ffe066, #f59e0b); color: #2c1d11; }
+    .btn-pink { background: linear-gradient(180deg, #ff6b9d, #e11d63); color: #fff; }
+    .btn-cyan { background: linear-gradient(180deg, #67e8f9, #0284c7); color: #061826; }
+    .btn-lime { background: linear-gradient(180deg, #86efac, #16a34a); color: #072110; }
+    .btn-cream { background: var(--bg-cream); color: var(--ink-dark); }
+
+    .ribbon-title {
+      display: inline-block;
+      background: linear-gradient(180deg, #ff5d94, #d61c5c);
+      color: #fff; border: 2px solid #2c1d11; border-radius: 999px;
+      padding: 6px 20px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase;
+      box-shadow: 0 4px 0 #2c1d11;
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease;
-    }
-    .btn:hover:not(:disabled) { background: var(--bg-elevated); }
-    .btn:active:not(:disabled) { transform: scale(0.97); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-    .btn-primary {
-      background: var(--accent-primary);
-      border-color: var(--accent-primary);
-      color: #06101d;
-    }
-    [data-theme="light"] .btn-primary { color: #ffffff; }
-    .btn-success {
-      background: var(--success);
-      border-color: var(--success);
-      color: #06150b;
-    }
-    [data-theme="light"] .btn-success { color: #ffffff; }
-
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .field label { font-size: 0.82rem; font-weight: 600; color: var(--text-secondary); }
-    .input {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      color: var(--text-primary);
-      font-size: 0.92rem;
-      outline: none;
-    }
-    .input:focus { border-color: var(--accent-primary); }
-
-    /* Auth Screen */
+    /* Splash Auth */
     .auth-screen {
-      position: fixed;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      padding: 20px;
-      background: radial-gradient(circle at 50% 20%, rgba(56, 189, 248, 0.14), transparent 55%), var(--bg-app);
-      z-index: 100;
+      position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 18px;
+      background:
+        repeating-linear-gradient(45deg, rgba(255,190,46,0.08) 0 18px, transparent 18px 36px),
+        linear-gradient(180deg, #253b6e 0%, #17143b 100%);
     }
-    .auth-card {
-      width: 100%;
-      max-width: 410px;
-      background: var(--bg-surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 26px;
+    .auth-board {
+      position: relative; width: min(430px, 100%);
+      background: var(--bg-cream); color: var(--ink-dark);
+      border: 4px solid #2c1d11; border-bottom-width: 9px; border-radius: 26px;
+      padding: 36px 24px 24px;
     }
-    .tabs-inline {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 4px;
-      background: var(--bg-subtle);
-      padding: 4px;
-      border-radius: var(--radius-sm);
-      margin-bottom: 16px;
+    .auth-ribbon { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+    .auth-tabs button {
+      padding: 9px; border-radius: 12px; border: 2px solid #2c1d11;
+      background: var(--bg-cream-2); color: var(--ink-dark); font-weight: 800; cursor: pointer;
     }
-    .tabs-inline button {
-      padding: 8px;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      font-weight: 600;
-      border-radius: 7px;
-      cursor: pointer;
+    .auth-tabs button.active { background: #ffbe2e; }
+    .field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 12px; }
+    .field label { font-size: 0.8rem; font-weight: 800; color: #5c3d22; }
+    .input {
+      width: 100%; padding: 10px 12px; border-radius: 12px; border: 2px solid #2c1d11;
+      background: #fffdf8; color: #1e1610; font-weight: 600; font-size: 0.92rem; outline: none;
     }
-    .tabs-inline button.active { background: var(--bg-elevated); color: var(--text-primary); }
+    .tab-panel .input { background: var(--bg-subtle); color: var(--text-primary); border-color: var(--border-color); }
 
-    /* Fullscreen Shell */
+    /* Shell */
     .app-shell { display: none; position: fixed; inset: 0; }
     .app-shell.active { display: block; }
+    #playStage { position: fixed; inset: 0; display: none; }
+    #playStage.active { display: block; }
+    canvas#gameCanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; }
 
-    canvas#gameCanvas {
-      position: fixed;
-      inset: 0;
-      width: 100vw;
-      height: 100vh;
-      display: block;
-      touch-action: none;
+    #tabStage {
+      display: none; position: fixed; inset: 0; padding: 76px 18px 86px; overflow-y: auto;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(255, 59, 127, 0.16), transparent 45%),
+        linear-gradient(180deg, #161233 0%, #23194d 100%);
+    }
+    [data-theme="light"] #tabStage { background: linear-gradient(180deg, #cdebf2 0%, #fff4dc 100%); }
+    #tabStage.active { display: block; }
+    .tab-panel {
+      max-width: 780px; margin: 0 auto;
+      background: var(--bg-surface); border: 3px solid var(--border-color); border-radius: 24px; padding: 22px;
+    }
+    .tab-panel.cream-card {
+      background: var(--bg-cream); color: var(--ink-dark); border: 4px solid #2c1d11; border-bottom-width: 8px;
     }
 
-    /* Floating Top HUD */
+    /* Top HUD */
     .hud-top {
-      position: fixed;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      z-index: 20;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      pointer-events: none;
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; pointer-events: none;
     }
-    .hud-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      pointer-events: auto;
-    }
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      backdrop-filter: blur(12px);
-      border: 1px solid var(--border-color);
-      font-size: 0.84rem;
-      font-weight: 600;
-      font-variant-numeric: tabular-nums;
+    .hud-group { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; pointer-events: auto; }
+    .hud-pill {
+      display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: 999px;
+      background: var(--bg-surface); border: 2px solid var(--border-color);
+      font-size: 0.84rem; font-weight: 800; font-variant-numeric: tabular-nums; backdrop-filter: blur(10px);
     }
     .avatar {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      display: grid;
-      place-items: center;
-      overflow: hidden;
-      font-size: 0.72rem;
-      font-weight: 700;
+      width: 26px; height: 26px; border-radius: 50%; background: var(--accent-gold); color: #2c1d11;
+      border: 2px solid #2c1d11; display: grid; place-items: center; overflow: hidden; font-weight: 900; font-size: 0.72rem;
     }
     .avatar img { width: 100%; height: 100%; object-fit: cover; }
 
-    /* Bottom-Left Fading Chat Overlay (stops below mid-section) */
-    .chat-overlay {
-      position: fixed;
-      left: 14px;
-      bottom: 72px;
-      width: min(360px, calc(100vw - 28px));
-      height: 34vh;
-      max-height: 300px;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 6px;
-      pointer-events: none;
+    /* Ushers */
+    .usher-tip {
+      position: fixed; top: 66px; left: 50%; transform: translateX(-50%); z-index: 32;
+      background: #ffbe2e; color: #2c1d11; border: 2px solid #2c1d11; border-radius: 999px;
+      padding: 6px 16px; font-size: 0.82rem; font-weight: 900; display: none; align-items: center; gap: 8px;
     }
+    .usher-tip.show { display: inline-flex; }
+
+    /* Joystick & Dash */
+    .joystick-wrap {
+      position: fixed; right: 22px; bottom: 84px; z-index: 30;
+      width: 126px; height: 126px; border-radius: 50%;
+      background: rgba(255, 243, 214, 0.14); border: 3px solid rgba(255, 190, 46, 0.65);
+      touch-action: none; display: grid; place-items: center;
+    }
+    .joystick-knob {
+      width: 54px; height: 54px; border-radius: 50%;
+      background: linear-gradient(180deg, #ffe066, #f59e0b); border: 3px solid #2c1d11;
+      box-shadow: 0 4px 0 #2c1d11; transform: translate(0, 0); pointer-events: none;
+    }
+    .dash-btn { position: fixed; right: 162px; bottom: 108px; z-index: 30; width: 72px; height: 72px; border-radius: 50%; }
+
+    /* Bottom-Left Fading Chat */
+    .chat-overlay {
+      position: fixed; left: 14px; bottom: 78px;
+      width: min(360px, calc(100vw - 260px)); height: 34vh; max-height: 290px;
+      z-index: 25; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; pointer-events: none;
+    }
+    @media (max-width: 680px) { .chat-overlay { width: calc(100vw - 166px); } }
     .chat-stream {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-end;
-      gap: 6px;
-      overflow: hidden;
-      mask-image: linear-gradient(to bottom, transparent 0%, black 38%, black 100%);
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 38%, black 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; overflow: hidden;
+      mask-image: linear-gradient(to bottom, transparent 0%, black 42%, black 100%);
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0%, black 42%, black 100%);
     }
     .chat-line {
-      padding: 5px 10px;
-      border-radius: 10px;
-      background: rgba(15, 23, 42, 0.52);
-      backdrop-filter: blur(6px);
-      border: 1px solid rgba(148, 163, 184, 0.14);
-      font-size: 0.82rem;
-      color: #f1f5f9;
-      transition: opacity 0.9s ease, transform 0.9s ease;
+      padding: 5px 10px; border-radius: 12px;
+      background: rgba(24, 18, 54, 0.72); border: 1.5px solid rgba(255, 190, 46, 0.35);
+      font-size: 0.82rem; color: #fff8eb; transition: opacity 0.9s ease, transform 0.9s ease;
     }
-    [data-theme="light"] .chat-line {
-      background: rgba(255, 255, 255, 0.72);
-      color: #0f172a;
-    }
-    .chat-line.fading {
-      opacity: 0;
-      transform: translateY(-8px);
-    }
-    .chat-user { font-weight: 700; color: var(--accent-primary); margin-right: 6px; }
-
-    .chat-composer {
-      display: flex;
-      gap: 6px;
-      pointer-events: auto;
-    }
+    [data-theme="light"] .chat-line { background: rgba(255, 243, 214, 0.88); color: #2c1d11; }
+    .chat-line.fading { opacity: 0; transform: translateY(-8px); }
+    .chat-user { color: var(--accent-gold); font-weight: 900; margin-right: 6px; }
+    .chat-composer { display: flex; gap: 6px; pointer-events: auto; }
     .chat-composer input {
-      flex: 1;
-      padding: 7px 11px;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-surface);
-      backdrop-filter: blur(10px);
-      color: var(--text-primary);
-      font-size: 0.84rem;
-      outline: none;
+      flex: 1; padding: 8px 12px; border-radius: 999px;
+      border: 2px solid #2c1d11; background: var(--bg-cream); color: var(--ink-dark); font-weight: 700; outline: none;
     }
     .chat-composer button {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--border-color);
-      background: var(--accent-primary);
-      color: #06101d;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
+      width: 36px; height: 36px; border-radius: 50%; border: 2px solid #2c1d11;
+      background: var(--accent-gold); color: #2c1d11; cursor: pointer; font-weight: 900;
     }
-    [data-theme="light"] .chat-composer button { color: #ffffff; }
 
-    /* Center Start / Game Over Overlay */
-    .game-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: 25;
-      display: grid;
-      place-items: center;
-      pointer-events: none;
+    /* Center Start / Game Over Modal */
+    .center-modal { position: fixed; inset: 0; z-index: 35; display: grid; place-items: center; pointer-events: none; }
+    .modal-card {
+      position: relative; pointer-events: auto; width: min(420px, calc(100vw - 28px));
+      background: var(--bg-cream); color: var(--ink-dark);
+      border: 4px solid #2c1d11; border-bottom-width: 9px; border-radius: 24px;
+      padding: 36px 22px 22px; text-align: center;
     }
-    .overlay-card {
-      pointer-events: auto;
-      width: min(420px, calc(100vw - 32px));
-      background: var(--bg-surface);
-      backdrop-filter: blur(16px);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      text-align: center;
-    }
-    .overlay-card.hidden { display: none; }
-    .controls-mini {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin: 14px 0 18px;
-      font-size: 0.78rem;
-      color: var(--text-secondary);
-    }
-    .controls-mini div {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-sm);
-      padding: 8px 6px;
-    }
+    .modal-card.hidden { display: none; }
 
     /* Bottom Dock */
     .dock {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 30;
-      display: flex;
-      gap: 4px;
-      padding: 5px;
-      border-radius: 999px;
-      background: var(--bg-surface);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border-color);
+      position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); z-index: 45;
+      display: flex; gap: 5px; padding: 6px; border-radius: 999px;
+      background: var(--bg-surface); border: 2px solid var(--border-color); backdrop-filter: blur(12px);
     }
     .dock-btn {
-      position: relative;
-      border: none;
-      background: transparent;
-      color: var(--text-secondary);
-      padding: 8px 13px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      position: relative; border: none; background: transparent; color: var(--text-secondary);
+      padding: 8px 13px; border-radius: 999px; font-weight: 800; font-size: 0.8rem; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
     }
-    .dock-btn.active { background: var(--bg-elevated); color: var(--text-primary); }
+    .dock-btn.active { background: var(--accent-gold); color: #2c1d11; }
     .badge {
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
-      border-radius: 999px;
-      background: var(--danger);
-      color: #fff;
-      font-size: 0.66rem;
-      display: none;
-      align-items: center;
-      justify-content: center;
+      min-width: 16px; height: 16px; padding: 0 4px; border-radius: 999px;
+      background: var(--accent-pink); color: #fff; font-size: 0.66rem; display: none; align-items: center; justify-content: center;
     }
     .badge.show { display: inline-flex; }
 
-    /* Drawer Sheets */
-    .drawer {
-      display: none;
-      position: fixed;
-      top: 66px;
-      right: 14px;
-      width: min(440px, calc(100vw - 28px));
-      max-height: calc(100vh - 142px);
-      overflow-y: auto;
-      z-index: 35;
-      background: var(--bg-surface);
-      backdrop-filter: blur(18px);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
-      padding: 20px;
+    .method-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .method-pick {
+      display: flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 12px; border-radius: 14px; border: 3px solid #2c1d11;
+      background: var(--bg-cream-2); color: var(--ink-dark); font-weight: 900; cursor: pointer;
     }
-    .drawer.open { display: block; }
-    .drawer-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
+    .method-pick.active { background: #ffbe2e; box-shadow: 0 4px 0 #2c1d11; }
+    .svg-mark { width: 22px; height: 22px; flex-shrink: 0; }
+    .row-item {
+      padding: 12px; border-radius: 14px; border: 2px solid var(--border-color);
+      background: var(--bg-subtle); margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
     }
-    .row-card {
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      background: var(--bg-subtle);
-      border: 1px solid var(--border-color);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .notice {
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.84rem;
-      border: 1px solid var(--border-color);
-      background: var(--bg-subtle);
-      margin-top: 10px;
-    }
-    .notice.err { border-color: var(--danger); color: var(--danger); }
-    .notice.ok { border-color: var(--success); color: var(--success); }
-
-    .switch {
-      width: 44px;
-      height: 24px;
-      border-radius: 999px;
-      border: 1px solid var(--border-color);
-      background: var(--bg-elevated);
-      position: relative;
-      cursor: pointer;
-    }
-    .switch::after {
-      content: "";
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: var(--text-secondary);
-      transition: transform 0.15s ease;
-    }
-    .switch.active { background: var(--accent-primary); border-color: var(--accent-primary); }
-    .switch.active::after { transform: translateX(20px); background: #fff; }
+    .notice { padding: 10px 12px; border-radius: 12px; font-weight: 800; font-size: 0.84rem; margin-top: 10px; border: 2px solid #2c1d11; }
+    .notice.ok { background: #dcfce7; color: #14532d; }
+    .notice.err { background: #ffe4e6; color: #881337; }
   </style>
 </head>
 <body>
-  <!-- Auth -->
   <section id="authScreen" class="auth-screen">
-    <div class="auth-card">
-      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
-        <i class="fa-solid fa-bolt" style="font-size:1.3rem;color:var(--accent-primary);"></i>
-        <div>
-          <h1 style="font-size:1.25rem;">PulseVault Arcade</h1>
-          <div style="font-size:0.82rem;color:var(--text-secondary);">Friends lobby &bull; drift, dodge, climb</div>
-        </div>
-      </div>
-
-      <div class="tabs-inline">
+    <div class="auth-board">
+      <div class="ribbon-title auth-ribbon">PulseVault Arcade</div>
+      <div class="auth-tabs">
         <button type="button" id="tabSignup" class="active">Sign Up</button>
         <button type="button" id="tabSignin">Sign In</button>
       </div>
-
       <form id="signupForm">
-        <div class="field">
-          <label for="suUser">Username</label>
-          <input id="suUser" class="input" required minlength="3" maxlength="20" placeholder="e.g. kai_drift" />
-        </div>
-        <div class="field">
-          <label for="suPass">Password</label>
-          <input id="suPass" class="input" type="password" required minlength="6" placeholder="Min 6 chars" />
-        </div>
-        <div class="field">
-          <label for="suPass2">Confirm Password</label>
-          <input id="suPass2" class="input" type="password" required minlength="6" placeholder="Repeat password" />
-        </div>
-        <div class="field">
-          <label for="suAvatar">Avatar (optional)</label>
-          <input id="suAvatar" class="input" type="file" accept="image/*" />
-        </div>
-        <button class="btn btn-primary" style="width:100%;" type="submit">Jump In</button>
+        <div class="field"><label for="suUser">Username</label><input id="suUser" class="input" required minlength="3" maxlength="20" placeholder="e.g. pulse_ace" /></div>
+        <div class="field"><label for="suPass">Password</label><input id="suPass" class="input" type="password" required minlength="6" placeholder="Min 6 chars" /></div>
+        <div class="field"><label for="suPass2">Confirm Password</label><input id="suPass2" class="input" type="password" required minlength="6" placeholder="Repeat password" /></div>
+        <div class="field"><label for="suAvatar">Avatar (optional)</label><input id="suAvatar" class="input" type="file" accept="image/*" /></div>
+        <button class="arcade-btn btn-gold" style="width:100%;" type="submit"><i class="fa-solid fa-play"></i> Create &amp; Enter</button>
       </form>
-
       <form id="signinForm" style="display:none;">
-        <div class="field">
-          <label for="siUser">Username</label>
-          <input id="siUser" class="input" required />
-        </div>
-        <div class="field">
-          <label for="siPass">Password</label>
-          <input id="siPass" class="input" type="password" required />
-        </div>
-        <button class="btn btn-primary" style="width:100%;" type="submit">Sign In</button>
+        <div class="field"><label for="siUser">Username</label><input id="siUser" class="input" required /></div>
+        <div class="field"><label for="siPass">Password</label><input id="siPass" class="input" type="password" required /></div>
+        <button class="arcade-btn btn-lime" style="width:100%;" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
       </form>
       <div id="authMsg" class="notice err" style="display:none;"></div>
     </div>
   </section>
 
-  <!-- Main Fullscreen App -->
   <div id="appShell" class="app-shell">
-    <canvas id="gameCanvas"></canvas>
-
     <header class="hud-top">
       <div class="hud-group">
-        <div class="pill">
-          <div class="avatar" id="hudAvatar"></div>
-          <span id="hudUser">player</span>
-        </div>
-        <div class="pill"><i class="fa-solid fa-fire" style="color:var(--accent-warm);"></i> <span id="hudScore">0</span></div>
-        <div class="pill">ATH <strong id="hudAth">0</strong></div>
-        <div class="pill">Tier <strong id="hudTier">1</strong></div>
+        <div class="hud-pill"><div class="avatar" id="hudAvatar"></div><span id="hudUser"></span></div>
+        <div class="hud-pill"><i class="fa-solid fa-coins" style="color:var(--accent-gold);"></i><span id="hudBalance">$0.00</span></div>
+        <div class="hud-pill">ATH <strong id="hudAth">0</strong></div>
+        <div class="hud-pill">Goal <strong id="hudGoal">$60</strong></div>
       </div>
-      <div class="hud-group">
-        <div class="pill" id="hudBalance">$0.00</div>
-        <div class="pill" id="hudGoal">Goal $60</div>
-        <button id="btnPause" class="pill" style="cursor:pointer;" title="Pause/Resume"><i class="fa-solid fa-pause"></i></button>
+      <div class="hud-group" id="playHudRight">
+        <div class="hud-pill">Score <strong id="hudScore">0</strong></div>
+        <button id="btnPause" class="arcade-btn btn-cream" style="padding:6px 12px;" title="Pause/Resume"><i class="fa-solid fa-pause"></i></button>
       </div>
     </header>
 
-    <!-- Center Start / Game Over Overlay -->
-    <div id="gameOverlay" class="game-overlay">
-      <div id="overlayCard" class="overlay-card">
-        <h2 id="overlayTitle" style="font-size:1.35rem;margin-bottom:6px;">Pulse Drift</h2>
-        <p id="overlaySub" style="font-size:0.88rem;color:var(--text-secondary);">
-          Grab gold cores &amp; green overdrive orbs. Dodge crimson drones. Beat your ATH to earn.
-        </p>
-        <div class="controls-mini">
-          <div><strong>WASD / Arrows</strong><br>Steer</div>
-          <div><strong>Drag / Touch</strong><br>Smooth drift</div>
-          <div><strong>Space</strong><br>Dash (cooldown)</div>
+    <section id="playStage" class="active">
+      <canvas id="gameCanvas"></canvas>
+      <div id="usherTip" class="usher-tip"><i class="fa-solid fa-compass"></i><span>Drag the joystick to steer &bull; Tap DASH for shield</span></div>
+
+      <div id="centerModal" class="center-modal">
+        <div id="modalCard" class="modal-card">
+          <div class="ribbon-title auth-ribbon" id="modalRibbon">PulseVault Arcade</div>
+          <p id="modalCopy" style="font-weight:700;color:#5c3d22;margin:8px 0 16px;">
+            Solo runs are tough. Share your invite &amp; use partner spots (5/day, 1h cooldown) to climb faster.
+          </p>
+          <button id="btnStartRun" class="arcade-btn btn-gold" style="width:100%;padding:13px;">
+            <i class="fa-solid fa-bolt"></i> Start Run
+          </button>
         </div>
-        <button id="btnPlay" class="btn btn-primary" style="width:100%;padding:12px;">
-          <i class="fa-solid fa-play"></i> Start Run
-        </button>
       </div>
-    </div>
 
-    <!-- Bottom-Left Fading Chat -->
-    <aside id="chatOverlay" class="chat-overlay" aria-label="Live chat">
-      <div id="chatStream" class="chat-stream"></div>
-      <form id="chatForm" class="chat-composer">
-        <input id="chatInput" type="text" maxlength="140" placeholder="Say something to the room..." autocomplete="off" />
-        <button type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane"></i></button>
-      </form>
-    </aside>
+      <aside id="chatOverlay" class="chat-overlay">
+        <div id="chatStream" class="chat-stream"></div>
+        <form id="chatForm" class="chat-composer">
+          <input id="chatInput" maxlength="140" placeholder="Message the room..." autocomplete="off" />
+          <button type="submit" aria-label="Send"><i class="fa-solid fa-paper-plane"></i></button>
+        </form>
+      </aside>
 
-    <!-- Bottom Dock -->
-    <nav class="dock" aria-label="Sections">
-      <button class="dock-btn active" data-drawer="none"><i class="fa-solid fa-gamepad"></i>Play</button>
-      <button class="dock-btn" data-drawer="wallet"><i class="fa-solid fa-wallet"></i>Wallet</button>
-      <button class="dock-btn" data-drawer="bonuses"><i class="fa-solid fa-gift"></i>Bonuses</button>
-      <button class="dock-btn" data-drawer="news"><i class="fa-solid fa-newspaper"></i>News <span id="newsBadge" class="badge">0</span></button>
-      <button class="dock-btn" data-drawer="settings"><i class="fa-solid fa-sliders"></i>Settings</button>
-      <button class="dock-btn" data-drawer="profile"><i class="fa-solid fa-user"></i>Profile</button>
+      <button id="btnDash" class="arcade-btn btn-cyan dash-btn" type="button">DASH</button>
+      <div id="joystickWrap" class="joystick-wrap" aria-label="Joystick">
+        <div id="joystickKnob" class="joystick-knob"></div>
+      </div>
+    </section>
+
+    <section id="tabStage">
+      <div id="tab-wallet" class="tab-panel cream-card" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <h2>Wallet</h2>
+          <strong id="walletBal" style="font-size:1.3rem;">$0.00</strong>
+        </div>
+        <div class="method-row">
+          <button type="button" class="method-pick active" id="pickPaypal">
+            <svg class="svg-mark" viewBox="0 0 24 24"><path fill="#003087" d="M19.5 6.4c.3-2-.9-3.4-3.1-3.4H9.1c-.4 0-.8.3-.9.7L5.6 18.8c-.1.4.2.7.6.7h3.8l.9-5.8 0 .2c.1-.4.5-.7.9-.7h1.9c3.7 0 6.6-1.5 7.4-5.8.2-1 .2-1.8 0-2.5z"/><path fill="#0079C1" d="M20.2 8.7c-.8 4.3-3.7 5.8-7.4 5.8h-1.9c-.4 0-.8.3-.9.7l-1 6.1c0 .3.2.6.5.6h3.2c.4 0 .7-.3.8-.6l.3-2 .2-1.2c.1-.4.4-.6.8-.6h.5c3.2 0 5.7-1.3 6.4-5 .3-1.5.1-2.8-.6-3.7-.4-.5-.9-.9-1.4-1.2z"/></svg>
+            PayPal
+          </button>
+          <button type="button" class="method-pick" id="pickBtc">
+            <svg class="svg-mark" viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#F7931A"/><path fill="#FFF" d="M16.2 10.6c.2-1.5-.9-2.3-2.4-2.8l.5-2-1.2-.3-.5 1.9c-.3-.1-.6-.2-1-.2l.5-1.9-1.2-.3-.5 2c-.3-.1-.5-.1-.8-.2l-1.7-.4-.3 1.3s.9.2.9.2c.5.1.6.5.6.7l-.6 2.4c.1 0 .2.1.3.1l-.3-.1-.9 3.6c-.1.2-.2.5-.6.4 0 0-.9-.2-.9-.2l-.6 1.4 1.6.4c.3.1.6.1.9.2l-.5 2.1 1.2.3.5-2c.3.1.7.2 1 .2l-.5 2 1.2.3.5-2.1c2.1.4 3.7.2 4.3-1.7.5-1.5-.1-2.4-1.2-2.9.8-.2 1.5-.7 1.7-1.8zm-3 4.2c-.4 1.5-3 .7-3.8.5l.7-2.7c.8.2 3.5.6 3.1 2.2zm.4-4.2c-.4 1.4-2.5.7-3.2.5l.6-2.5c.7.2 3 .5 2.6 2z"/></svg>
+            Bitcoin
+          </button>
+        </div>
+        <div class="field">
+          <label id="payoutLabel" for="payoutAddr">PayPal Email</label>
+          <input id="payoutAddr" class="input" placeholder="name@example.com" />
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="arcade-btn btn-gold" id="savePayout">Save Address</button>
+          <button type="button" class="arcade-btn btn-lime" id="reqWithdraw" disabled>Withdraw Balance</button>
+        </div>
+        <div id="walletMsg" class="notice" style="display:none;"></div>
+        <div id="txList" style="margin-top:14px;"></div>
+      </div>
+
+      <div id="tab-bonuses" class="tab-panel" style="display:none;">
+        <h2 style="margin-bottom:10px;">Invite &amp; Partner Spots</h2>
+        <div class="row-item" style="flex-direction:column;align-items:stretch;">
+          <strong>Referral Link (fastest boost vs solo runs)</strong>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <input id="refLink" class="input" readonly />
+            <button type="button" class="arcade-btn btn-gold" id="copyRef">Copy</button>
+          </div>
+        </div>
+        <div id="adsBox"></div>
+        <div id="adMsg" class="notice" style="display:none;"></div>
+      </div>
+
+      <div id="tab-news" class="tab-panel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+          <h2>News</h2>
+          <button type="button" class="arcade-btn btn-cyan" id="markNewsRead">Mark Read</button>
+        </div>
+        <div id="newsBox"></div>
+      </div>
+
+      <div id="tab-settings" class="tab-panel" style="display:none;">
+        <h2 style="margin-bottom:12px;">Settings</h2>
+        <div class="row-item"><span>Dark Arena</span><button type="button" class="arcade-btn btn-gold" id="swTheme">Toggle</button></div>
+        <div class="row-item"><span>Live Chat</span><button type="button" class="arcade-btn btn-gold" id="swChat">Toggle</button></div>
+        <div class="row-item"><span>Sound FX</span><button type="button" class="arcade-btn btn-gold" id="swSound">Toggle</button></div>
+        <div class="row-item">
+          <span>Chat Pace</span>
+          <select id="selPace" class="input" style="width:140px;">
+            <option value="calm">Calm</option>
+            <option value="natural" selected>Natural</option>
+            <option value="fast">Fast</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="tab-profile" class="tab-panel" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <div class="avatar" id="profAvatar" style="width:42px;height:42px;"></div>
+            <h2 id="profName"></h2>
+          </div>
+          <button type="button" class="arcade-btn btn-pink" id="btnLogout">Sign Out</button>
+        </div>
+        <div class="field"><label for="pfAvatar">Avatar</label><input id="pfAvatar" class="input" type="file" accept="image/*" /></div>
+        <form id="passForm">
+          <div class="field"><label for="pfPass1">New Password</label><input id="pfPass1" class="input" type="password" minlength="6" required /></div>
+          <div class="field"><label for="pfPass2">Confirm Password</label><input id="pfPass2" class="input" type="password" minlength="6" required /></div>
+          <button class="arcade-btn btn-lime" style="width:100%;" type="submit">Update Password</button>
+        </form>
+        <div id="profMsg" class="notice" style="display:none;"></div>
+      </div>
+    </section>
+
+    <nav class="dock" aria-label="Navigation">
+      <button class="dock-btn active" data-tab="play"><i class="fa-solid fa-gamepad"></i>Play</button>
+      <button class="dock-btn" data-tab="wallet"><i class="fa-solid fa-wallet"></i>Wallet</button>
+      <button class="dock-btn" data-tab="bonuses"><i class="fa-solid fa-gift"></i>Bonuses</button>
+      <button class="dock-btn" data-tab="news"><i class="fa-solid fa-newspaper"></i>News <span id="newsBadge" class="badge">0</span></button>
+      <button class="dock-btn" data-tab="settings"><i class="fa-solid fa-sliders"></i>Settings</button>
+      <button class="dock-btn" data-tab="profile"><i class="fa-solid fa-user"></i>Profile</button>
     </nav>
-
-    <!-- Drawers -->
-    <aside id="drawer-wallet" class="drawer">
-      <div class="drawer-head">
-        <h3>Wallet</h3>
-        <strong id="walletBal">$0.00</strong>
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <button type="button" class="btn" id="pickPaypal" style="flex:1;">PayPal</button>
-        <button type="button" class="btn" id="pickBtc" style="flex:1;">Bitcoin</button>
-      </div>
-      <div class="field">
-        <label id="payoutLabel" for="payoutAddr">PayPal Email</label>
-        <input id="payoutAddr" class="input" placeholder="you@example.com" />
-      </div>
-      <div style="display:flex;gap:8px;margin-bottom:12px;">
-        <button type="button" class="btn" id="savePayout" style="flex:1;">Save</button>
-        <button type="button" class="btn btn-success" id="reqWithdraw" style="flex:1;" disabled>Withdraw</button>
-      </div>
-      <div id="walletMsg" class="notice" style="display:none;"></div>
-      <div id="txList" style="margin-top:12px;"></div>
-    </aside>
-
-    <aside id="drawer-bonuses" class="drawer">
-      <div class="drawer-head"><h3>Bonuses</h3></div>
-      <div class="row-card" style="flex-direction:column;align-items:stretch;">
-        <strong style="margin-bottom:6px;">Invite Link</strong>
-        <div style="display:flex;gap:6px;">
-          <input id="refLink" class="input" readonly />
-          <button type="button" class="btn btn-primary" id="copyRef">Copy</button>
-        </div>
-      </div>
-      <div id="adsBox"></div>
-      <div id="adMsg" class="notice" style="display:none;"></div>
-    </aside>
-
-    <aside id="drawer-news" class="drawer">
-      <div class="drawer-head">
-        <h3>News</h3>
-        <button type="button" class="btn" id="markNewsRead">Mark Read</button>
-      </div>
-      <div id="newsBox"></div>
-    </aside>
-
-    <aside id="drawer-settings" class="drawer">
-      <div class="drawer-head"><h3>Settings</h3></div>
-      <div class="row-card">
-        <span>Dark Theme</span>
-        <button type="button" id="swTheme" class="switch active"></button>
-      </div>
-      <div class="row-card">
-        <span>Live Chat</span>
-        <button type="button" id="swChat" class="switch active"></button>
-      </div>
-      <div class="row-card">
-        <span>Sound FX</span>
-        <button type="button" id="swSound" class="switch active"></button>
-      </div>
-      <div class="row-card">
-        <span>Chat Pace</span>
-        <select id="selPace" class="input" style="width:130px;">
-          <option value="calm">Calm</option>
-          <option value="natural" selected>Natural</option>
-          <option value="fast">Fast</option>
-        </select>
-      </div>
-    </aside>
-
-    <aside id="drawer-profile" class="drawer">
-      <div class="drawer-head"><h3>Profile</h3></div>
-      <div class="row-card">
-        <div style="display:flex;align-items:center;gap:10px;">
-          <div class="avatar" id="profAvatar" style="width:40px;height:40px;"></div>
-          <strong id="profName"></strong>
-        </div>
-        <button type="button" class="btn" id="btnLogout">Sign Out</button>
-      </div>
-      <div class="field">
-        <label for="pfAvatar">Change Avatar</label>
-        <input id="pfAvatar" class="input" type="file" accept="image/*" />
-      </div>
-      <form id="passForm">
-        <div class="field">
-          <label for="pfPass1">New Password</label>
-          <input id="pfPass1" class="input" type="password" minlength="6" required />
-        </div>
-        <div class="field">
-          <label for="pfPass2">Confirm Password</label>
-          <input id="pfPass2" class="input" type="password" minlength="6" required />
-        </div>
-        <button class="btn btn-primary" style="width:100%;" type="submit">Update Password</button>
-      </form>
-      <div id="profMsg" class="notice" style="display:none;"></div>
-    </aside>
   </div>
 
   <script>
-    const STORAGE_KEY = "pulsevault_friends_v2";
-    const BASE_MIN_WITHDRAW = 60.0;
+    const STORAGE_KEY = "pulsevault_arcade_v3";
+    const BASE_GOAL = 60.0;
+    const AD_MAX_PER_DAY = 5;
+    const AD_COOLDOWN_MS = 60 * 60 * 1000;
 
     const NEWS_MANIFEST = [
-      { id: "n-201", date: "2026-12-23", title: "Fullscreen Drift + Dash", summary: "Space dashes with a brief shield. Fading room chat sits bottom-left." },
-      { id: "n-202", date: "2026-12-20", title: "Climbing Payout Goal", summary: "Higher ATH tiers raise your cashout floor so grinding stays spicy." }
+      { id: "n-301", date: "2026-12-23", title: "Full-Tab Switching + Joystick", summary: "Tabs replace the canvas cleanly. Steer with the thumbstick & dash." },
+      { id: "n-302", date: "2026-12-23", title: "Ad Cycles & Steep ATH Curve", summary: "5 clicks/day per ad with a 1h cooldown. Invites & ads carry more weight." }
     ];
 
-    const CHAT_POOL = [
-      "anyone else get clipped by that dash cooldown?", "green orbs save runs", "tier 4 feels illegal",
-      "gg on the new ath", "dragging on trackpad is smooth", "dropped a run at 19 lol",
-      "stay off the corners", "6s ad check actually worked", "pacing got way tighter after 30"
-    ];
+    const CHAT_POOL = ["just cleared 34 and my hands are shaking", "anyone else noticing the red drones curve harder after 25?", "paypal saved, now the slow grind begins", "lost a run by 1 point at 58, pain", "btc fees look decent today", "pro tip: stay near center lanes on tier 3", "that 6s ad timer actually works if you wait", "first ath payout hit $0.08 for me", "gg to whoever just broke 90", "joystick feels way smoother than dragging", "dark arcade vibe hits right on late runs", "ref link bonus gave me a nice bump earlier", "don't get greedy for the corner gold core", "how does the ath rate drop as you climb?", "logged in just to check the news badge", "finally hit $18.40, still a trek", "my cat walked across the keyboard rip", "speed spike at score 30 caught me off guard", "switched to light mode for a minute, back to dark", "saved my btc wallet early so i won't forget", "two near misses in a row lol", "anyone got a friend using their invite yet?", "steady pace beats panic swerving", "love the chunky arcade cards and badges", "just watched the partner ad properly, got 20c", "ath went from 19 to 37 in one lucky run", "took a 20 min break and came back sharper", "username lock makes sense for ledger logs", "why did my reward per point shrink? oh, curve", "close one on the bottom edge", "3rd attempt today and still no new ath", "nice clean ui, no clutter", "waiting for weekend focus", "got a nice boost from a friend joining", "double check your paypal email before saving", "hazard spawn rhythm is brutal now", "passed $30 balance, halfway mark", "i always over-correct right after a core", "gg everyone in the lobby", "sound cues help me judge timing", "came back from an ad at 4 seconds, rip reward", "new ath at 66! feels earned", "anyone playing on a 120hz screen?", "tactile buttons are super readable", "saving my profile pic helped me spot my tab", "tier 5 feels like hyper speed", "small wins add up if you don't tilt", "just updated my password in profile", "left side spawn is my nemesis", "almost at $45 now", "respect to anyone over 100 ath", "muted chat for a pb attempt, turning back on", "btc address verified in my notes", "gold cores spawn tighter later", "good luck on your next run", "that last dodge was pixels away", "short sessions keep my focus up", "missed a core to save my streak", "finally saw a new release note", "consistency > one crazy lucky run", "my wrists need a stretch", "climbing payout goal keeps things serious", "cleanest browser arcade i've tried this month", "drift angle gets spicy past 40", "anyone else saving for btc?", "dropped a run right at spawn lol", "starting to read hazard patterns", "invite share is nice long term", "one more good streak and i'm at $50", "lag zero on my laptop", "don't blink on tier 4", "checked news, zero new items", "just hit my 5th ath today", "waiting for the ad page to finish 6s", "smooth frame pacing", "lost focus reading chat haha", "solid payout curve for grinders", "that corner trap got me again", "paypal selected for now", "taking 5 mins off then back in", "highest core chain was 11", "love the joystick thumbstick", "almost broke my record by 2", "steady hands win late game", "referral link copied", "good evening grinders", "tiny margin on that last drone", "ath climbing slowly but surely", "cleared 55 without losing a life", "keeping my cache backed up", "nice crisp typography", "one clean run away from a milestone", "hazard density jumped right on schedule", "earning per ath makes every pb matter", "back from lunch, ready to drift", "that fakeout lane change fooled me", "slowly creeping toward the goal", "best run of the week so far", "muted sfx for late night play", "gold cluster in the middle was bait", "gg on the new high score", "focusing on survival first", "cleanest dock layout", "hit 71 ath, payout felt fair", "never rush into a blind corner", "see you all next round", "my thumb is tired lol", "tighter curves = better games", "saved my withdrawal method", "another 20c ad cleared", "locking in for one last run", "dash shield saved me from a double drone", "green overdrive orb came in clutch", "usher arrows made my first run super clear", "5 ad clicks per day goes by fast", "1 hour cooldown on ads is fair", "tried entering a btc address in paypal and it caught it", "that synth arpeggio on new ath is sick", "anyone else hit the daily ad cap?", "orbiting drones feel way more alive", "pause button saved my coffee spill", "keyboard + space dash feels like an arcade cab", "how is everyone's goal scaling after 40 ath?", "green orb + dash = pure flow", "missed a 3pt bonus orb by a hair", "fading chat doesn't block my sightlines at all", "top edge telegraphs are a lifesaver", "first time using the virtual joystick, so good", "i keep dashing into the next wave lol", "sound fx click on buttons feels snappy", "my friends are all trying to beat my ath", "one greedy swipe cost me 28 points", "that ricochet drone bounced straight at me", "love the ribbon headers on the splash", "finally learned not to chase every coin", "zero lag even with particles", "back-to-back shields carried me to tier 4", "ran out of ad cycles for the hour", "tomorrow's ad reset can't come soon enough", "shared my invite in the group chat", "getting harder to earn from pure runs now", "that's why invites and ads matter later", "clutch 0.1s dash right before impact", "i play one-handed with the stick on mobile", "color contrast on the dark arena is sharp", "light arena looks like a sunny Saturday", "whoever coded the shield ring nailed it", "lost my combo on a stray core", "tier 6 is pure adrenaline", "my ath is 12 and the goal already jumped", "worth it just for the bragging rights with friends", "that game-over chime is hilarious", "double tap? no, spacebar dash is cleaner", "caught a stray drone at the very bottom", "holding center line until a safe gap opens", "i swear the spawns sync with the music", "nice little sound when you copy the link", "almost forgot to save my payout info", "btc format check works nicely", "paypal email validation saved me a typo", "quick 2-minute run before bed", "bounced off the wall right into a gold core", "best lobby vibe all week", "i'm on a 4-run losing streak, send luck", "that emerald orb glow is unmistakable", "try easing off the stick instead of slamming it", "3/5 ad clicks used today", "4/5 ad clicks, pacing the last one", "5/5 done, see you tomorrow ads", "new personal record by 3 points", "how do you survive tier 7?", "my eyes are watering from dodging", "saved my avatar and now i blend in", "cleanest switch from game to wallet tab", "no leftover hud floating on the wallet screen", "love that switching tabs feels like a real app", "dash cooldown feels balanced", "one more core for the tier up", "gg to the squad", "i always panic when two drones cross", "subtle screen shake on hit would be fun", "that coin pickup chime never gets old", "started at 0, now i'm hooked", "friend joined with my link and we're racing", "harder payouts make every dollar feel rare", "still at $1.40 and loving the grind", "drifting around a drone ring is peak", "don't camp the bottom border", "solid frame rate on older hardware", "friendly reminder to blink", "that last run lasted 9 seconds lol", "upgrading my own reflexes is the real prize", "good luck chasing that goal", "who's online right now?", "just sent a message in chat, hi everyone", "smooth transitions between drawers and tabs", "best friends-night tab to keep open", "i need a bigger monitor for tier 8", "cleanest icons in the dock", "loving the new pulsevault arcade look", "session #1: still chasing that clean no-hit run with the crew", "session #2: still chasing that clean no-hit run with the crew", "session #3: still chasing that clean no-hit run with the crew", "session #4: still chasing that clean no-hit run with the crew", "session #5: still chasing that clean no-hit run with the crew", "session #6: still chasing that clean no-hit run with the crew", "session #7: still chasing that clean no-hit run with the crew", "session #8: still chasing that clean no-hit run with the crew", "session #9: still chasing that clean no-hit run with the crew", "session #10: still chasing that clean no-hit run with the crew"];
 
     const ADS = [
       { id: "ad-1", title: "Partner Spot A", url: "https://asiafilm.org/4/7252580b1b5c11f48b3cac5c37a10c92", reward: 0.20 },
@@ -660,129 +421,88 @@
       { id: "ad-3", title: "Partner Spot C", url: "https://asiafilm.org/4/eed8d367b16f1bfaecb978e7c90323af", reward: 0.20 }
     ];
 
-    function defaultDb() {
-      return { users: {}, sessionUser: null, seenNewsIds: [], pendingAds: {} };
+    function dayKey(ts = Date.now()) {
+      const d = new Date(ts);
+      return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`;
     }
     function loadDb() {
-      try { return { ...defaultDb(), ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
-      catch { return defaultDb(); }
+      try { return { users: {}, sessionUser: null, seenNewsIds: [], pendingAds: {}, ...JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}") }; }
+      catch { return { users: {}, sessionUser: null, seenNewsIds: [], pendingAds: {} }; }
     }
     let db = loadDb();
-    let saveTimer = null;
-    function saveDb() {
-      clearTimeout(saveTimer);
-      saveTimer = setTimeout(() => localStorage.setItem(STORAGE_KEY, JSON.stringify(db)), 120);
-    }
-    function flushDb() {
-      clearTimeout(saveTimer);
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
-    }
-
-    function escapeHtml(s) {
-      return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-    }
+    function flushDb() { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+    function esc(s) { return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c])); }
 
     async function hashPass(pw, salt) {
       const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${salt}:${pw}`));
       return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
     }
 
-    // Harder economy as ATH advances
-    function withdrawalGoalForAth(ath) {
-      return Number((BASE_MIN_WITHDRAW + Math.pow(Math.max(0, ath), 1.18) * 1.4).toFixed(2));
-    }
-    function athRewardForPoint(newAth, prevAth) {
+    function withdrawalGoal(ath) { return Number((BASE_GOAL + Math.pow(Math.max(0, ath), 1.35) * 3.2).toFixed(2)); }
+    function athReward(newAth, prevAth) {
       const delta = Math.max(1, newAth - prevAth);
-      const rate = Math.max(0.015, 0.24 / (1 + newAth * 0.085));
-      return Number((delta * rate).toFixed(2));
+      return Number((delta * Math.max(0.004, 0.06 / (1 + newAth * 0.22))).toFixed(2));
     }
 
-    // Audio
-    let audioCtx = null;
-    function beep(freq, dur = 0.08, type = "sine") {
+    let actx = null;
+    function tone(freq, dur = 0.08, type = "sine", slide = 0) {
       const u = db.users[db.sessionUser];
       if (!u?.settings?.sound) return;
       try {
-        audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
-        const o = audioCtx.createOscillator();
-        const g = audioCtx.createGain();
-        o.type = type;
-        o.frequency.value = freq;
-        g.gain.value = 0.05;
-        o.connect(g); g.connect(audioCtx.destination);
-        o.start(); o.stop(audioCtx.currentTime + dur);
+        actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+        const o = actx.createOscillator(), g = actx.createGain();
+        o.type = type; o.frequency.setValueAtTime(freq, actx.currentTime);
+        if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), actx.currentTime + dur);
+        g.gain.setValueAtTime(0.06, actx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+        o.connect(g); g.connect(actx.destination); o.start(); o.stop(actx.currentTime + dur);
       } catch {}
     }
+    const sfx = {
+      coin: () => tone(660, 0.07, "triangle", 220),
+      bonus: () => { tone(587, 0.08, "sine"); setTimeout(() => tone(880, 0.12, "triangle"), 65); },
+      dash: () => tone(320, 0.14, "sawtooth", 540),
+      hit: () => tone(210, 0.25, "sawtooth", -140),
+      click: () => tone(480, 0.04, "sine", 80),
+      msg: () => tone(740, 0.05, "triangle", 110)
+    };
 
-    // Auth
     const authScreen = document.getElementById("authScreen");
     const appShell = document.getElementById("appShell");
     const authMsg = document.getElementById("authMsg");
     const signupForm = document.getElementById("signupForm");
     const signinForm = document.getElementById("signinForm");
 
-    document.getElementById("tabSignup").onclick = () => {
-      document.getElementById("tabSignup").classList.add("active");
-      document.getElementById("tabSignin").classList.remove("active");
-      signupForm.style.display = "block"; signinForm.style.display = "none"; authMsg.style.display = "none";
-    };
-    document.getElementById("tabSignin").onclick = () => {
-      document.getElementById("tabSignin").classList.add("active");
-      document.getElementById("tabSignup").classList.remove("active");
-      signinForm.style.display = "block"; signupForm.style.display = "none"; authMsg.style.display = "none";
-    };
+    document.getElementById("tabSignup").onclick = () => { sfx.click(); signupForm.style.display="block"; signinForm.style.display="none"; document.getElementById("tabSignup").classList.add("active"); document.getElementById("tabSignin").classList.remove("active"); };
+    document.getElementById("tabSignin").onclick = () => { sfx.click(); signupForm.style.display="none"; signinForm.style.display="block"; document.getElementById("tabSignin").classList.add("active"); document.getElementById("tabSignup").classList.remove("active"); };
 
-    function readFile(file) {
-      return new Promise(res => {
-        if (!file) return res("");
-        const r = new FileReader();
-        r.onload = () => res(r.result);
-        r.onerror = () => res("");
-        r.readAsDataURL(file);
-      });
-    }
+    function readFile(f) { return new Promise(res => { if (!f) return res(""); const r = new FileReader(); r.onload = () => res(r.result); r.onerror = () => res(""); r.readAsDataURL(f); }); }
 
-    signupForm.addEventListener("submit", async e => {
+    signupForm.onsubmit = async e => {
       e.preventDefault();
-      const username = document.getElementById("suUser").value.trim().toLowerCase();
-      const p1 = document.getElementById("suPass").value;
-      const p2 = document.getElementById("suPass2").value;
-      if (p1 !== p2) return showAuth("Passwords do not match.");
-      if (db.users[username]) return showAuth("Username already taken.");
+      const user = document.getElementById("suUser").value.trim().toLowerCase();
+      const p1 = document.getElementById("suPass").value, p2 = document.getElementById("suPass2").value;
+      if (p1 !== p2) { authMsg.textContent = "Passwords do not match."; authMsg.style.display="block"; return; }
+      if (db.users[user]) { authMsg.textContent = "Username taken."; authMsg.style.display="block"; return; }
       const avatar = await readFile(document.getElementById("suAvatar").files[0]);
       const salt = crypto.randomUUID();
-      db.users[username] = {
-        username, salt, passHash: await hashPass(p1, salt), avatar,
-        balance: 0, ath: 0, payoutMethod: "paypal", payoutAddress: "",
-        txs: [], settings: { theme: "dark", chat: true, sound: true, pace: "natural" }
-      };
-      db.sessionUser = username;
-      flushDb();
-      startSession();
-    });
+      db.users[user] = { username: user, salt, passHash: await hashPass(p1, salt), avatar, balance: 0, ath: 0, payoutMethod: "paypal", payoutAddress: "", adClicks: {}, txs: [], usherShown: false, settings: { theme: "dark", chat: true, sound: true, pace: "natural" } };
+      db.sessionUser = user; flushDb(); sfx.bonus(); bootSession();
+    };
 
-    signinForm.addEventListener("submit", async e => {
+    signinForm.onsubmit = async e => {
       e.preventDefault();
-      const username = document.getElementById("siUser").value.trim().toLowerCase();
+      const user = document.getElementById("siUser").value.trim().toLowerCase();
       const pw = document.getElementById("siPass").value;
-      const u = db.users[username];
-      if (!u || (await hashPass(pw, u.salt)) !== u.passHash) return showAuth("Invalid credentials.");
-      db.sessionUser = username;
-      flushDb();
-      startSession();
-    });
+      const u = db.users[user];
+      if (!u || (await hashPass(pw, u.salt)) !== u.passHash) { authMsg.textContent = "Invalid credentials."; authMsg.style.display="block"; return; }
+      db.sessionUser = user; flushDb(); sfx.bonus(); bootSession();
+    };
 
-    function showAuth(msg) { authMsg.textContent = msg; authMsg.style.display = "block"; }
-
-    function setAvatar(el, u) {
-      el.innerHTML = u.avatar ? `<img src="${u.avatar}" alt="" />` : escapeHtml(u.username.slice(0, 2).toUpperCase());
-    }
-
-    function addTx(u, label, amount) {
-      u.balance = Number(Math.max(0, u.balance + amount).toFixed(2));
-      u.txs.unshift({ label, amount, at: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) });
-      u.txs = u.txs.slice(0, 12);
-    }
+    function setAvatar(el, u) { el.innerHTML = u.avatar ? `<img src="${u.avatar}" alt="" />` : esc(u.username.slice(0,2).toUpperCase()); }
+    function addTx(u, label, amt) { u.balance = Number(Math.max(0, u.balance + amt).toFixed(2)); u.txs.unshift({ label, amt, at: new Date().toLocaleTimeString([], { hour:"2-digit", minute:"2-digit" }) }); u.txs = u.txs.slice(0, 14); }
+    function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+    function isValidBtc(v) { return /^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/.test(v); }
 
     function syncHud() {
       const u = db.users[db.sessionUser];
@@ -793,415 +513,285 @@
       setAvatar(document.getElementById("hudAvatar"), u);
       setAvatar(document.getElementById("profAvatar"), u);
 
-      const goal = withdrawalGoalForAth(u.ath);
-      document.getElementById("hudAth").textContent = u.ath;
+      const goal = withdrawalGoal(u.ath);
       document.getElementById("hudBalance").textContent = `$${u.balance.toFixed(2)}`;
-      document.getElementById("hudGoal").textContent = `Goal $${goal.toFixed(0)}`;
+      document.getElementById("hudAth").textContent = u.ath;
+      document.getElementById("hudGoal").textContent = `$${goal.toFixed(0)}`;
       document.getElementById("walletBal").textContent = `$${u.balance.toFixed(2)}`;
 
-      document.getElementById("payoutLabel").textContent = u.payoutMethod === "paypal" ? "PayPal Email" : "Bitcoin Address";
-      document.getElementById("payoutAddr").value = u.payoutAddress || "";
-      document.getElementById("pickPaypal").classList.toggle("btn-primary", u.payoutMethod === "paypal");
-      document.getElementById("pickBtc").classList.toggle("btn-primary", u.payoutMethod === "bitcoin");
-      document.getElementById("reqWithdraw").disabled = !(u.balance >= goal && u.payoutAddress);
+      const isPp = u.payoutMethod === "paypal";
+      document.getElementById("pickPaypal").classList.toggle("active", isPp);
+      document.getElementById("pickBtc").classList.toggle("active", !isPp);
+      const addrEl = document.getElementById("payoutAddr");
+      document.getElementById("payoutLabel").textContent = isPp ? "PayPal Email" : "Bitcoin (BTC) Address";
+      addrEl.placeholder = isPp ? "name@example.com" : "bc1q... or 1.../3...";
+      addrEl.value = u.payoutAddress || "";
+
+      const validSaved = isPp ? isValidEmail(u.payoutAddress) : isValidBtc(u.payoutAddress);
+      document.getElementById("reqWithdraw").disabled = !(validSaved && u.balance >= goal);
 
       document.getElementById("refLink").value = `https://pulse-vault-arcade.pages.dev/invite?ref=${encodeURIComponent(u.username)}`;
       document.getElementById("chatOverlay").style.display = u.settings.chat ? "flex" : "none";
-      document.getElementById("swTheme").classList.toggle("active", u.settings.theme === "dark");
-      document.getElementById("swChat").classList.toggle("active", u.settings.chat);
-      document.getElementById("swSound").classList.toggle("active", u.settings.sound);
       document.getElementById("selPace").value = u.settings.pace;
 
       document.getElementById("txList").innerHTML = u.txs.map(t =>
-        `<div class="row-card"><span>${escapeHtml(t.label)} <small style="color:var(--text-secondary);">${t.at}</small></span><strong>${t.amount >= 0 ? "+" : ""}$${t.amount.toFixed(2)}</strong></div>`
-      ).join("") || `<div style="font-size:0.82rem;color:var(--text-secondary);">No activity yet.</div>`;
+        `<div class="row-item"><span>${esc(t.label)} <small style="opacity:0.7;">${t.at}</small></span><strong>${t.amt>=0?"+":""}$${t.amt.toFixed(2)}</strong></div>`
+      ).join("") || `<div style="opacity:0.7;">No transactions yet.</div>`;
     }
 
-    // Drawers
-    document.querySelectorAll(".dock-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const name = btn.dataset.drawer;
-        document.querySelectorAll(".dock-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        document.querySelectorAll(".drawer").forEach(d => d.classList.remove("open"));
-        if (name !== "none") document.getElementById(`drawer-${name}`).classList.add("open");
-      });
-    });
+    function switchTab(tab) {
+      sfx.click();
+      document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+      const playStage = document.getElementById("playStage"), tabStage = document.getElementById("tabStage");
+      document.getElementById("playHudRight").style.display = tab === "play" ? "flex" : "none";
+      if (tab === "play") {
+        playStage.classList.add("active"); tabStage.classList.remove("active"); resizeCanvas();
+      } else {
+        playStage.classList.remove("active"); tabStage.classList.add("active"); state.paused = true;
+        document.querySelectorAll(".tab-panel").forEach(p => p.style.display = "none");
+        document.getElementById(`tab-${tab}`).style.display = "block";
+        if (tab === "bonuses") renderAds();
+        if (tab === "news") renderNews();
+      }
+    }
+    document.querySelectorAll(".dock-btn").forEach(b => b.onclick = () => switchTab(b.dataset.tab));
 
-    // Wallet
-    document.getElementById("pickPaypal").onclick = () => { db.users[db.sessionUser].payoutMethod = "paypal"; saveDb(); syncHud(); };
-    document.getElementById("pickBtc").onclick = () => { db.users[db.sessionUser].payoutMethod = "bitcoin"; saveDb(); syncHud(); };
+    document.getElementById("pickPaypal").onclick = () => { sfx.click(); db.users[db.sessionUser].payoutMethod = "paypal"; flushDb(); syncHud(); };
+    document.getElementById("pickBtc").onclick = () => { sfx.click(); db.users[db.sessionUser].payoutMethod = "bitcoin"; flushDb(); syncHud(); };
     document.getElementById("savePayout").onclick = () => {
-      const u = db.users[db.sessionUser];
-      const addr = document.getElementById("payoutAddr").value.trim();
-      const msg = document.getElementById("walletMsg");
-      msg.style.display = "block";
-      if (!addr) { msg.className = "notice err"; msg.textContent = "Enter an address first."; return; }
-      u.payoutAddress = addr; saveDb(); syncHud();
-      msg.className = "notice ok"; msg.textContent = "Saved.";
+      const u = db.users[db.sessionUser], addr = document.getElementById("payoutAddr").value.trim();
+      const msg = document.getElementById("walletMsg"); msg.style.display = "block";
+      if (u.payoutMethod === "paypal" && !isValidEmail(addr)) { msg.className="notice err"; msg.textContent="Enter a valid PayPal email (BTC addresses aren't accepted here)."; return; }
+      if (u.payoutMethod === "bitcoin" && !isValidBtc(addr)) { msg.className="notice err"; msg.textContent="Enter a valid Bitcoin address (emails aren't accepted here)."; return; }
+      u.payoutAddress = addr; flushDb(); syncHud(); sfx.coin();
+      msg.className="notice ok"; msg.textContent="Address saved.";
     };
     document.getElementById("reqWithdraw").onclick = () => {
-      const u = db.users[db.sessionUser];
-      const goal = withdrawalGoalForAth(u.ath);
-      const msg = document.getElementById("walletMsg");
-      msg.style.display = "block";
-      if (u.balance < goal || !u.payoutAddress) return;
-      const amt = u.balance;
-      addTx(u, `Cashout (${u.payoutMethod})`, -amt);
-      saveDb(); syncHud();
-      msg.className = "notice ok"; msg.textContent = `Logged $${amt.toFixed(2)} cashout.`;
+      const u = db.users[db.sessionUser], goal = withdrawalGoal(u.ath);
+      if (u.balance < goal) return;
+      const amt = u.balance; addTx(u, `Cashout (${u.payoutMethod})`, -amt); flushDb(); syncHud(); sfx.bonus();
+      const msg = document.getElementById("walletMsg"); msg.style.display="block"; msg.className="notice ok"; msg.textContent=`Logged $${amt.toFixed(2)} cashout.`;
     };
 
-    // Bonuses & Ads
-    document.getElementById("copyRef").onclick = async () => {
-      const val = document.getElementById("refLink").value;
-      const msg = document.getElementById("adMsg");
-      msg.style.display = "block";
-      try { await navigator.clipboard.writeText(val); msg.className = "notice ok"; msg.textContent = "Link copied."; }
-      catch { msg.className = "notice err"; msg.textContent = "Copy manually from the box."; }
-    };
+    function getAdRecord(u, adId) {
+      const today = dayKey(); u.adClicks = u.adClicks || {};
+      const rec = u.adClicks[adId];
+      return (!rec || rec.day !== today) ? { day: today, count: 0, lastAt: 0 } : rec;
+    }
 
     function renderAds() {
-      const box = document.getElementById("adsBox");
-      box.innerHTML = "";
+      const u = db.users[db.sessionUser], box = document.getElementById("adsBox"); box.innerHTML = "";
+      const now = Date.now();
       ADS.forEach(ad => {
-        const row = document.createElement("div");
-        row.className = "row-card";
-        row.innerHTML = `<div><strong>${escapeHtml(ad.title)}</strong><div style="font-size:0.78rem;color:var(--text-secondary);">+$${ad.reward.toFixed(2)} &bull; 6s</div></div>`;
-        const btn = document.createElement("button");
-        btn.className = "btn btn-primary";
-        btn.textContent = "Open";
+        const rec = getAdRecord(u, ad.id);
+        const remMs = rec.lastAt ? (AD_COOLDOWN_MS - (now - rec.lastAt)) : 0;
+        const capped = rec.count >= AD_MAX_PER_DAY, locked = capped || remMs > 0;
+        const row = document.createElement("div"); row.className = "row-item";
+        row.innerHTML = `<div><strong>${esc(ad.title)}</strong><div style="font-size:0.78rem;opacity:0.78;">+$${ad.reward.toFixed(2)} &bull; 1h cycle &bull; 6s stay</div></div>`;
+        const btn = document.createElement("button"); btn.className = "arcade-btn btn-gold"; btn.disabled = locked;
+        btn.textContent = capped ? "5/5 Today (Tomorrow)" : remMs > 0 ? `Wait ${Math.ceil(remMs/60000)}m` : `Open (${rec.count}/5)`;
         btn.onclick = () => {
+          const cur = getAdRecord(u, ad.id);
+          if (cur.count >= AD_MAX_PER_DAY || (cur.lastAt && now - cur.lastAt < AD_COOLDOWN_MS)) return renderAds();
           const w = window.open(ad.url, "_blank", "noopener,noreferrer");
-          const msg = document.getElementById("adMsg");
-          msg.style.display = "block";
-          if (!w) { msg.className = "notice err"; msg.textContent = "Popup blocked."; return; }
-          db.pendingAds[db.sessionUser] = { reward: ad.reward, startedAt: Date.now() };
-          saveDb();
-          msg.className = "notice"; msg.textContent = "Stay on the tab for 6s...";
+          const msg = document.getElementById("adMsg"); msg.style.display = "block";
+          if (!w) { msg.className="notice err"; msg.textContent="Popup blocked."; return; }
+          cur.count += 1; cur.lastAt = Date.now(); u.adClicks[ad.id] = cur;
+          db.pendingAds[u.username] = { adId: ad.id, reward: ad.reward, startedAt: Date.now() };
+          flushDb(); renderAds(); sfx.click();
+          msg.className="notice ok"; msg.textContent="Stay on the partner tab for 6s. Next cycle unlocks in 1h.";
         };
-        row.appendChild(btn);
-        box.appendChild(row);
+        row.appendChild(btn); box.appendChild(row);
       });
     }
 
     function checkAdReturn() {
-      const user = db.sessionUser;
-      const pend = user && db.pendingAds?.[user];
+      const name = db.sessionUser, pend = name && db.pendingAds?.[name];
       if (!pend) return;
-      delete db.pendingAds[user];
+      delete db.pendingAds[name];
       const sec = (Date.now() - pend.startedAt) / 1000;
-      const msg = document.getElementById("adMsg");
-      msg.style.display = "block";
-      if (sec >= 6) {
-        const u = db.users[user];
-        addTx(u, "Ad spot", pend.reward);
-        saveDb(); syncHud();
-        msg.className = "notice ok"; msg.textContent = `Verified (${sec.toFixed(1)}s) +$${pend.reward.toFixed(2)}`;
-      } else {
-        saveDb();
-        msg.className = "notice err"; msg.textContent = `Too quick (${sec.toFixed(1)}s).`;
-      }
+      const msg = document.getElementById("adMsg"); msg.style.display = "block";
+      if (sec >= 6) { addTx(db.users[name], "Ad reward", pend.reward); flushDb(); syncHud(); sfx.bonus(); msg.className="notice ok"; msg.textContent=`Verified (${sec.toFixed(1)}s) +$${pend.reward.toFixed(2)}.`; }
+      else { flushDb(); sfx.hit(); msg.className="notice err"; msg.textContent=`Returned in ${sec.toFixed(1)}s (<6s). Reward skipped.`; }
+      renderAds();
     }
     document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkAdReturn(); });
 
-    // News
-    function renderNews() {
-      const seen = new Set(db.seenNewsIds || []);
-      const unread = NEWS_MANIFEST.filter(n => !seen.has(n.id)).length;
-      const badge = document.getElementById("newsBadge");
-      badge.textContent = unread;
-      badge.classList.toggle("show", unread > 0);
-      document.getElementById("newsBox").innerHTML = NEWS_MANIFEST.map(n =>
-        `<div class="row-card" style="flex-direction:column;align-items:flex-start;">
-          <strong>${escapeHtml(n.title)} ${!seen.has(n.id) ? '<span style="color:var(--accent-primary);">NEW</span>' : ""}</strong>
-          <small style="color:var(--text-secondary);">${escapeHtml(n.summary)}</small>
-        </div>`
-      ).join("");
-    }
-    document.getElementById("markNewsRead").onclick = () => { db.seenNewsIds = NEWS_MANIFEST.map(n => n.id); saveDb(); renderNews(); };
+    document.getElementById("copyRef").onclick = async () => {
+      const msg = document.getElementById("adMsg"); msg.style.display="block";
+      try { await navigator.clipboard.writeText(document.getElementById("refLink").value); sfx.coin(); msg.className="notice ok"; msg.textContent="Invite link copied!"; }
+      catch { msg.className="notice err"; msg.textContent="Copy from the field above."; }
+    };
 
-    // Settings & Profile
-    document.getElementById("swTheme").onclick = () => { const u = db.users[db.sessionUser]; u.settings.theme = u.settings.theme === "dark" ? "light" : "dark"; saveDb(); syncHud(); };
-    document.getElementById("swChat").onclick = () => { const u = db.users[db.sessionUser]; u.settings.chat = !u.settings.chat; saveDb(); syncHud(); };
-    document.getElementById("swSound").onclick = () => { const u = db.users[db.sessionUser]; u.settings.sound = !u.settings.sound; saveDb(); syncHud(); };
-    document.getElementById("selPace").onchange = e => { db.users[db.sessionUser].settings.pace = e.target.value; saveDb(); scheduleChat(); };
-    document.getElementById("pfAvatar").onchange = async e => { const d = await readFile(e.target.files[0]); if (d) { db.users[db.sessionUser].avatar = d; saveDb(); syncHud(); } };
+    function renderNews() {
+      const seen = new Set(db.seenNewsIds || []), unread = NEWS_MANIFEST.filter(n => !seen.has(n.id)).length;
+      const b = document.getElementById("newsBadge"); b.textContent = unread; b.classList.toggle("show", unread > 0);
+      document.getElementById("newsBox").innerHTML = NEWS_MANIFEST.map(n => `<div class="row-item" style="flex-direction:column;align-items:flex-start;"><strong>${esc(n.title)}</strong><small style="opacity:0.8;">${esc(n.summary)}</small></div>`).join("");
+    }
+    document.getElementById("markNewsRead").onclick = () => { db.seenNewsIds = NEWS_MANIFEST.map(n => n.id); flushDb(); renderNews(); sfx.click(); };
+
+    document.getElementById("swTheme").onclick = () => { const u = db.users[db.sessionUser]; u.settings.theme = u.settings.theme === "dark" ? "light" : "dark"; flushDb(); syncHud(); sfx.click(); };
+    document.getElementById("swChat").onclick = () => { const u = db.users[db.sessionUser]; u.settings.chat = !u.settings.chat; flushDb(); syncHud(); sfx.click(); };
+    document.getElementById("swSound").onclick = () => { const u = db.users[db.sessionUser]; u.settings.sound = !u.settings.sound; flushDb(); syncHud(); tone(520,0.06); };
+    document.getElementById("selPace").onchange = e => { db.users[db.sessionUser].settings.pace = e.target.value; flushDb(); scheduleChat(); };
+    document.getElementById("pfAvatar").onchange = async e => { const d = await readFile(e.target.files[0]); if (d) { db.users[db.sessionUser].avatar = d; flushDb(); syncHud(); } };
     document.getElementById("passForm").onsubmit = async e => {
       e.preventDefault();
       const p1 = document.getElementById("pfPass1").value, p2 = document.getElementById("pfPass2").value;
-      const msg = document.getElementById("profMsg"); msg.style.display = "block";
-      if (p1 !== p2) { msg.className = "notice err"; msg.textContent = "Mismatch."; return; }
+      const msg = document.getElementById("profMsg"); msg.style.display="block";
+      if (p1 !== p2) { msg.className="notice err"; msg.textContent="Passwords don't match."; return; }
       const u = db.users[db.sessionUser]; u.salt = crypto.randomUUID(); u.passHash = await hashPass(p1, u.salt);
-      saveDb(); e.target.reset(); msg.className = "notice ok"; msg.textContent = "Updated.";
+      flushDb(); e.target.reset(); msg.className="notice ok"; msg.textContent="Password updated."; sfx.coin();
     };
     document.getElementById("btnLogout").onclick = () => { clearTimeout(chatTimer); db.sessionUser = null; flushDb(); location.reload(); };
 
-    // Fading Live Chat + User Messages
     const chatStream = document.getElementById("chatStream");
     let chatTimer = null;
-    const handles = ["kai", "zara", "mika", "dev", "sol", "tomas", "hana", "omar"];
-
-    function pushChatLine(user, text) {
+    const handles = ["kai","zara","mika","dev","sol","tomas","hana","omar","nina","leo"];
+    function pushChat(who, txt) {
       const u = db.users[db.sessionUser];
       if (!u?.settings?.chat) return;
-      const el = document.createElement("div");
-      el.className = "chat-line";
-      el.innerHTML = `<span class="chat-user">@${escapeHtml(user)}</span>${escapeHtml(text)}`;
+      const el = document.createElement("div"); el.className = "chat-line";
+      el.innerHTML = `<span class="chat-user">@${esc(who)}</span>${esc(txt)}`;
       chatStream.appendChild(el);
       while (chatStream.children.length > 6) chatStream.removeChild(chatStream.firstChild);
       setTimeout(() => el.classList.add("fading"), 4500);
       setTimeout(() => el.remove(), 5500);
     }
-
     function scheduleChat() {
       clearTimeout(chatTimer);
       const pace = db.users[db.sessionUser]?.settings?.pace || "natural";
-      const [min, max] = pace === "fast" ? [1400, 3200] : pace === "calm" ? [5500, 11000] : [2800, 6800];
-      chatTimer = setTimeout(() => {
-        pushChatLine(handles[Math.floor(Math.random() * handles.length)], CHAT_POOL[Math.floor(Math.random() * CHAT_POOL.length)]);
-        scheduleChat();
-      }, min + Math.random() * (max - min));
+      const [lo, hi] = pace === "fast" ? [1500, 3400] : pace === "calm" ? [5500, 11000] : [2800, 6800];
+      chatTimer = setTimeout(() => { pushChat(handles[Math.floor(Math.random()*handles.length)], CHAT_POOL[Math.floor(Math.random()*CHAT_POOL.length)]); scheduleChat(); }, lo + Math.random()*(hi-lo));
     }
-
     document.getElementById("chatForm").onsubmit = e => {
-      e.preventDefault();
-      const inp = document.getElementById("chatInput");
-      const txt = inp.value.trim();
-      if (!txt) return;
-      pushChatLine(db.sessionUser, txt);
-      inp.value = "";
+      e.preventDefault(); const inp = document.getElementById("chatInput"); const txt = inp.value.trim(); if (!txt) return;
+      pushChat(db.sessionUser, txt); inp.value = ""; sfx.msg();
     };
 
-    // Fullscreen Canvas Game
-    const canvas = document.getElementById("gameCanvas");
-    const ctx = canvas.getContext("2d");
+    const joyWrap = document.getElementById("joystickWrap"), joyKnob = document.getElementById("joystickKnob");
+    let joyVec = { x:0, y:0 }, joyActiveId = null;
+    function updateJoy(clientX, clientY) {
+      const r = joyWrap.getBoundingClientRect(), maxR = r.width * 0.36;
+      let dx = clientX - (r.left + r.width/2), dy = clientY - (r.top + r.height/2);
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxR) { dx = (dx/dist)*maxR; dy = (dy/dist)*maxR; }
+      joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+      joyVec = { x: dx/maxR, y: dy/maxR };
+    }
+    joyWrap.onpointerdown = e => { joyActiveId = e.pointerId; joyWrap.setPointerCapture(e.pointerId); updateJoy(e.clientX, e.clientY); };
+    joyWrap.onpointermove = e => { if (e.pointerId === joyActiveId) updateJoy(e.clientX, e.clientY); };
+    joyWrap.onpointerup = joyWrap.onpointercancel = () => { joyActiveId = null; joyVec = { x:0, y:0 }; joyKnob.style.transform = "translate(0,0)"; };
+
+    function triggerDash() { if (!state.running || state.paused || state.dashCd > 0) return; state.dashTimer = 0.2; state.dashCd = 1.6; state.shield = 0.4; sfx.dash(); }
+    document.getElementById("btnDash").onclick = triggerDash;
+
+    const canvas = document.getElementById("gameCanvas"), ctx = canvas.getContext("2d");
     let rafId = null, lastTs = 0;
-
-    const state = {
-      running: false, paused: false, score: 0, runEarned: 0,
-      px: 0, py: 0, vx: 0, vy: 0, pointerTarget: null,
-      dashCd: 0, dashTimer: 0, shield: 0, combo: 0,
-      cores: [], hazards: [], particles: [], keys: {}
-    };
+    const state = { running:false, paused:false, score:0, earned:0, px:0, py:0, dashCd:0, dashTimer:0, shield:0, cores:[], hazards:[], particles:[], keys:{} };
 
     function resizeCanvas() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(window.innerWidth * dpr);
-      canvas.height = Math.floor(window.innerHeight * dpr);
+      canvas.width = Math.floor(window.innerWidth * dpr); canvas.height = Math.floor(window.innerHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (!state.running) { state.px = window.innerWidth * 0.5; state.py = window.innerHeight * 0.72; }
+      if (!state.running) { state.px = window.innerWidth*0.5; state.py = window.innerHeight*0.66; }
     }
     window.addEventListener("resize", resizeCanvas);
-
-    window.addEventListener("keydown", e => {
-      state.keys[e.key.toLowerCase()] = true;
-      if (e.code === "Space" && state.running && !state.paused && state.dashCd <= 0) {
-        e.preventDefault();
-        state.dashTimer = 0.18; state.dashCd = 1.6; state.shield = 0.35;
-        beep(660, 0.09, "triangle");
-      }
-    });
+    window.addEventListener("keydown", e => { state.keys[e.key.toLowerCase()] = true; if (e.code === "Space") { e.preventDefault(); triggerDash(); } });
     window.addEventListener("keyup", e => { state.keys[e.key.toLowerCase()] = false; });
 
-    canvas.addEventListener("pointerdown", e => { state.pointerTarget = { x: e.clientX, y: e.clientY }; });
-    canvas.addEventListener("pointermove", e => { if (e.buttons || e.pointerType === "touch") state.pointerTarget = { x: e.clientX, y: e.clientY }; });
-    window.addEventListener("pointerup", () => { state.pointerTarget = null; });
-
-    function spawnCore(isBonus = false) {
-      return {
-        x: 40 + Math.random() * (window.innerWidth - 80),
-        y: -20, r: isBonus ? 12 : 9, vy: isBonus ? 150 : 115, bonus: isBonus
-      };
-    }
-    function spawnHazard(tier) {
-      return {
-        x: 30 + Math.random() * (window.innerWidth - 60),
-        y: -40, r: 13 + Math.min(9, tier * 0.7),
-        vy: 145 + tier * 24 + Math.random() * 65,
-        vx: (Math.random() - 0.5) * (30 + tier * 14),
-        telegraph: 0.45
-      };
-    }
-    function burst(x, y, color, n = 10) {
-      for (let i = 0; i < n; i++) {
-        const a = Math.random() * Math.PI * 2, sp = 60 + Math.random() * 180;
-        state.particles.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 0.45, color });
-      }
-    }
+    function spawnCore(bonus=false) { return { x:50+Math.random()*(window.innerWidth-100), y:-20, r:bonus?12:9, vy:bonus?155:115, bonus }; }
+    function spawnHazard(tier) { return { x:40+Math.random()*(window.innerWidth-80), y:-40, r:13+Math.min(9,tier*0.7), vy:150+tier*26+Math.random()*65, vx:(Math.random()-0.5)*(35+tier*15), tele:0.45 }; }
+    function burst(x, y, color) { for (let i=0;i<10;i++) { const a=Math.random()*Math.PI*2, sp=60+Math.random()*180; state.particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,life:0.45,color}); } }
 
     function startRun() {
       cancelAnimationFrame(rafId);
       const w = window.innerWidth, h = window.innerHeight;
-      Object.assign(state, {
-        running: true, paused: false, score: 0, runEarned: 0,
-        px: w * 0.5, py: h * 0.74, vx: 0, vy: 0, pointerTarget: null,
-        dashCd: 0, dashTimer: 0, shield: 0.6, combo: 0,
-        cores: [spawnCore(false), spawnCore(false), spawnCore(true)],
-        hazards: [spawnHazard(1), spawnHazard(1), spawnHazard(1)],
-        particles: []
-      });
-      document.getElementById("overlayCard").classList.add("hidden");
+      Object.assign(state, { running:true, paused:false, score:0, earned:0, px:w*0.5, py:h*0.66, dashCd:0, dashTimer:0, shield:0.7, cores:[spawnCore(), spawnCore(), spawnCore(true)], hazards:[spawnHazard(1), spawnHazard(1), spawnHazard(1)], particles:[] });
+      document.getElementById("modalCard").classList.add("hidden");
       document.getElementById("hudScore").textContent = "0";
-      lastTs = performance.now();
-      rafId = requestAnimationFrame(loop);
+      const u = db.users[db.sessionUser];
+      if (!u.usherShown) { u.usherShown = true; flushDb(); const tip = document.getElementById("usherTip"); tip.classList.add("show"); setTimeout(() => tip.classList.remove("show"), 7000); }
+      sfx.bonus(); lastTs = performance.now(); rafId = requestAnimationFrame(loop);
     }
-
-    document.getElementById("btnPlay").onclick = startRun;
+    document.getElementById("btnStartRun").onclick = startRun;
     document.getElementById("btnPause").onclick = () => {
       if (!state.running) return;
-      state.paused = !state.paused;
+      state.paused = !state.paused; sfx.click();
       if (!state.paused) { lastTs = performance.now(); rafId = requestAnimationFrame(loop); }
     };
 
     function finishRun() {
-      state.running = false;
-      cancelAnimationFrame(rafId);
-      beep(190, 0.22, "sawtooth");
+      state.running = false; cancelAnimationFrame(rafId); sfx.hit();
       const u = db.users[db.sessionUser];
-      if (state.score > u.ath) {
-        const reward = athRewardForPoint(state.score, u.ath);
-        u.ath = state.score;
-        state.runEarned = reward;
-        addTx(u, `ATH ${u.ath}`, reward);
-        flushDb();
-        syncHud();
-      }
-      document.getElementById("overlayTitle").textContent = `Run Over — ${state.score} pts`;
-      document.getElementById("overlaySub").textContent = state.runEarned > 0
-        ? `New ATH! Earned +$${state.runEarned.toFixed(2)} (Goal $${withdrawalGoalForAth(u.ath).toFixed(0)}).`
-        : `ATH stays ${u.ath}. Beat it to earn.`;
-      document.getElementById("btnPlay").innerHTML = `<i class="fa-solid fa-rotate-right"></i> Run Again`;
-      document.getElementById("overlayCard").classList.remove("hidden");
+      if (state.score > u.ath) { const rew = athReward(state.score, u.ath); u.ath = state.score; state.earned = rew; addTx(u, `ATH ${u.ath}`, rew); flushDb(); syncHud(); }
+      document.getElementById("modalRibbon").textContent = `Run Over — ${state.score} pts`;
+      document.getElementById("modalCopy").textContent = state.earned > 0 ? `New ATH! +$${state.earned.toFixed(2)} (goal now $${withdrawalGoal(u.ath).toFixed(0)}).` : `ATH stays ${u.ath}. Invites & partner spots boost faster than solo runs.`;
+      document.getElementById("btnStartRun").innerHTML = `<i class="fa-solid fa-rotate-right"></i> Run Again`;
+      document.getElementById("modalCard").classList.remove("hidden");
     }
 
     function loop(ts) {
       if (!state.running || state.paused) return;
-      const dt = Math.min(0.05, (ts - lastTs) / 1000);
-      lastTs = ts;
+      const dt = Math.min(0.05, (ts - lastTs)/1000); lastTs = ts;
+      const w = window.innerWidth, h = window.innerHeight, tier = 1 + Math.floor(state.score/10);
+      state.dashCd = Math.max(0, state.dashCd-dt); state.dashTimer = Math.max(0, state.dashTimer-dt); state.shield = Math.max(0, state.shield-dt);
 
-      const w = window.innerWidth, h = window.innerHeight;
-      const tier = 1 + Math.floor(state.score / 10);
-      document.getElementById("hudTier").textContent = tier;
+      let ix = joyVec.x, iy = joyVec.y;
+      if (state.keys["arrowleft"]||state.keys["a"]) ix -= 1;
+      if (state.keys["arrowright"]||state.keys["d"]) ix += 1;
+      if (state.keys["arrowup"]||state.keys["w"]) iy -= 1;
+      if (state.keys["arrowdown"]||state.keys["s"]) iy += 1;
+      const mag = Math.hypot(ix, iy);
+      if (mag > 0.08) { const spd = state.dashTimer > 0 ? 920 : 390; state.px += (ix/mag)*Math.min(1,mag)*spd*dt; state.py += (iy/mag)*Math.min(1,mag)*spd*dt; }
+      state.px = Math.max(22, Math.min(w-22, state.px)); state.py = Math.max(22, Math.min(h-22, state.py));
 
-      state.dashCd = Math.max(0, state.dashCd - dt);
-      state.dashTimer = Math.max(0, state.dashTimer - dt);
-      state.shield = Math.max(0, state.shield - dt);
-
-      // Steering
-      let ix = 0, iy = 0;
-      if (state.keys["arrowleft"] || state.keys["a"]) ix -= 1;
-      if (state.keys["arrowright"] || state.keys["d"]) ix += 1;
-      if (state.keys["arrowup"] || state.keys["w"]) iy -= 1;
-      if (state.keys["arrowdown"] || state.keys["s"]) iy += 1;
-
-      if (ix || iy) {
-        const len = Math.hypot(ix, iy);
-        const spd = state.dashTimer > 0 ? 920 : 390;
-        state.vx = (ix / len) * spd; state.vy = (iy / len) * spd;
-      } else if (state.pointerTarget) {
-        const dx = state.pointerTarget.x - state.px, dy = state.pointerTarget.y - state.py;
-        const maxStep = (state.dashTimer > 0 ? 920 : 480) * dt;
-        const dist = Math.hypot(dx, dy);
-        if (dist > 1) { state.px += (dx / dist) * Math.min(dist, maxStep); state.py += (dy / dist) * Math.min(dist, maxStep); }
-      } else {
-        state.vx *= 0.84; state.vy *= 0.84;
-      }
-      state.px = Math.max(20, Math.min(w - 20, state.px + state.vx * dt));
-      state.py = Math.max(20, Math.min(h - 20, state.py + state.vy * dt));
-
-      // Draw background & grid
-      const cs = getComputedStyle(document.documentElement);
-      const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, cs.getPropertyValue("--game-sky-top").trim());
-      grad.addColorStop(1, cs.getPropertyValue("--game-sky-bot").trim());
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, w, h);
-
+      const cs = getComputedStyle(document.documentElement), grad = ctx.createLinearGradient(0,0,0,h);
+      grad.addColorStop(0, cs.getPropertyValue("--game-sky-top").trim()); grad.addColorStop(1, cs.getPropertyValue("--game-sky-bot").trim());
+      ctx.fillStyle = grad; ctx.fillRect(0,0,w,h);
       ctx.strokeStyle = cs.getPropertyValue("--game-grid").trim();
-      ctx.lineWidth = 1;
-      for (let x = 0; x < w; x += 64) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-      for (let y = 0; y < h; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+      for (let x=0;x<w;x+=64) { ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+      for (let y=0;y<h;y+=64) { ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
 
-      // Cores
       for (const c of state.cores) {
-        c.y += (c.vy + tier * 12) * dt;
+        c.y += (c.vy + tier*12)*dt;
         ctx.fillStyle = cs.getPropertyValue(c.bonus ? "--game-bonus" : "--game-target").trim();
-        ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2); ctx.fill();
-        if (Math.hypot(c.x - state.px, c.y - state.py) < c.r + 16) {
+        ctx.beginPath(); ctx.arc(c.x, c.y, c.r, 0, Math.PI*2); ctx.fill();
+        if (Math.hypot(c.x-state.px, c.y-state.py) < c.r+16) {
           state.score += c.bonus ? 3 : 1;
-          state.combo += 1;
-          if (c.bonus) state.shield = Math.max(state.shield, 1.2);
-          document.getElementById("hudScore").textContent = state.score;
-          burst(c.x, c.y, ctx.fillStyle, c.bonus ? 14 : 7);
-          beep(c.bonus ? 880 : 520, 0.07);
-          Object.assign(c, spawnCore(Math.random() < 0.16));
-        } else if (c.y > h + 25) {
-          state.combo = 0;
-          Object.assign(c, spawnCore(Math.random() < 0.16));
-        }
+          if (c.bonus) { state.shield = Math.max(state.shield, 1.3); sfx.bonus(); } else sfx.coin();
+          document.getElementById("hudScore").textContent = state.score; burst(c.x, c.y, ctx.fillStyle);
+          Object.assign(c, spawnCore(Math.random()<0.16));
+        } else if (c.y > h+25) Object.assign(c, spawnCore(Math.random()<0.16));
       }
 
-      // Hazards
-      const wantHazards = Math.min(14, 3 + tier);
-      while (state.hazards.length < wantHazards) state.hazards.push(spawnHazard(tier));
-
+      while (state.hazards.length < Math.min(14, 3+tier)) state.hazards.push(spawnHazard(tier));
       for (const hz of state.hazards) {
-        if (hz.telegraph > 0) {
-          hz.telegraph -= dt;
-          ctx.strokeStyle = cs.getPropertyValue("--game-hazard").trim();
-          ctx.setLineDash([4, 4]);
-          ctx.beginPath(); ctx.arc(hz.x, 28, hz.r, 0, Math.PI * 2); ctx.stroke();
-          ctx.setLineDash([]);
-          continue;
-        }
-        hz.x += hz.vx * dt; hz.y += hz.vy * dt;
-        if (hz.x < hz.r || hz.x > w - hz.r) hz.vx *= -1;
-        ctx.fillStyle = cs.getPropertyValue("--game-hazard").trim();
-        ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI * 2); ctx.fill();
-
-        if (state.shield <= 0 && Math.hypot(hz.x - state.px, hz.y - state.py) < hz.r + 12) {
-          finishRun();
-          return;
-        }
-        if (hz.y > h + 40) Object.assign(hz, spawnHazard(tier));
+        if (hz.tele > 0) { hz.tele -= dt; ctx.strokeStyle = cs.getPropertyValue("--game-hazard").trim(); ctx.setLineDash([4,4]); ctx.beginPath(); ctx.arc(hz.x, 30, hz.r, 0, Math.PI*2); ctx.stroke(); ctx.setLineDash([]); continue; }
+        hz.x += hz.vx*dt; hz.y += hz.vy*dt;
+        if (hz.x < hz.r || hz.x > w-hz.r) hz.vx *= -1;
+        ctx.fillStyle = cs.getPropertyValue("--game-hazard").trim(); ctx.beginPath(); ctx.arc(hz.x, hz.y, hz.r, 0, Math.PI*2); ctx.fill();
+        if (state.shield <= 0 && Math.hypot(hz.x-state.px, hz.y-state.py) < hz.r+12) { finishRun(); return; }
+        if (hz.y > h+40) Object.assign(hz, spawnHazard(tier));
       }
 
-      // Particles
-      for (let i = state.particles.length - 1; i >= 0; i--) {
-        const p = state.particles[i];
-        p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
-        if (p.life <= 0) { state.particles.splice(i, 1); continue; }
-        ctx.globalAlpha = Math.max(0, p.life / 0.45);
-        ctx.fillStyle = p.color;
-        ctx.fillRect(p.x - 2, p.y - 2, 4, 4);
+      for (let i=state.particles.length-1;i>=0;i--) {
+        const p = state.particles[i]; p.x+=p.vx*dt; p.y+=p.vy*dt; p.life-=dt;
+        if (p.life<=0) { state.particles.splice(i,1); continue; }
+        ctx.globalAlpha = Math.max(0, p.life/0.45); ctx.fillStyle = p.color; ctx.fillRect(p.x-2,p.y-2,4,4);
       }
       ctx.globalAlpha = 1;
-
-      // Player + Shield ring
-      if (state.shield > 0) {
-        ctx.strokeStyle = cs.getPropertyValue("--game-bonus").trim();
-        ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.arc(state.px, state.py, 21, 0, Math.PI * 2); ctx.stroke();
-      }
-      ctx.fillStyle = cs.getPropertyValue("--game-player").trim();
-      ctx.beginPath(); ctx.arc(state.px, state.py, 15, 0, Math.PI * 2); ctx.fill();
-
+      if (state.shield > 0) { ctx.strokeStyle = cs.getPropertyValue("--game-bonus").trim(); ctx.lineWidth=2.5; ctx.beginPath(); ctx.arc(state.px,state.py,22,0,Math.PI*2); ctx.stroke(); }
+      ctx.fillStyle = cs.getPropertyValue("--game-player").trim(); ctx.beginPath(); ctx.arc(state.px,state.py,15,0,Math.PI*2); ctx.fill();
       rafId = requestAnimationFrame(loop);
     }
 
-    function startSession() {
-      authScreen.style.display = "none";
-      appShell.classList.add("active");
-      resizeCanvas();
-      syncHud();
-      renderAds();
-      renderNews();
-      scheduleChat();
-      pushChatLine("room", "Welcome in — hit Start Run or chat below.");
+    function bootSession() {
+      authScreen.style.display = "none"; appShell.classList.add("active");
+      resizeCanvas(); syncHud(); renderAds(); renderNews(); scheduleChat();
+      pushChat("room", "Welcome to PulseVault Arcade — use the joystick & DASH.");
     }
-
-    if (db.sessionUser && db.users[db.sessionUser]) startSession();
+    if (db.sessionUser && db.users[db.sessionUser]) bootSession();
   </script>
 </body>
 </html>
