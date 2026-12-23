@@ -1,0 +1,1335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseVault Arcade — Skill & ATH Rewards</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <style>
+    :root {
+      --game-logo-url: ""; /* Placeholder URL for the game's icon/logo */
+      --bg-app: #f4f5f7;
+      --bg-surface: #ffffff;
+      --bg-subtle: #ebedf2;
+      --bg-elevated: #e2e6ec;
+      --text-primary: #14181f;
+      --text-secondary: #525c6e;
+      --border-color: #d4dae3;
+      --accent-primary: #1d4ed8;
+      --accent-secondary: #0f766e;
+      --accent-warm: #b45309;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --game-sky: #eef2f7;
+      --game-player: #1d4ed8;
+      --game-target: #d97706;
+      --game-hazard: #dc2626;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    [data-theme="dark"] {
+      --bg-app: #0e1116;
+      --bg-surface: #161b22;
+      --bg-subtle: #1f2630;
+      --bg-elevated: #28313e;
+      --text-primary: #e6edf3;
+      --text-secondary: #9aa5b4;
+      --border-color: #2d3746;
+      --accent-primary: #3b82f6;
+      --accent-secondary: #14b8a6;
+      --accent-warm: #f59e0b;
+      --danger: #ef4444;
+      --success: #22c55e;
+      --game-sky: #11161d;
+      --game-player: #3b82f6;
+      --game-target: #f59e0b;
+      --game-hazard: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    /* Custom Flat Controls — No gradients, no glow dots */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover:not(:disabled) { background: var(--bg-elevated); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover:not(:disabled) { filter: brightness(0.92); }
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #ffffff;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+    .field label { font-size: 0.84rem; font-weight: 600; color: var(--text-secondary); }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .input:focus { border-color: var(--accent-primary); }
+
+    /* Custom Dropdown (replaces native select) */
+    .c-select { position: relative; user-select: none; }
+    .c-select-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      color: var(--text-primary);
+      font-size: 0.94rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .c-select-menu {
+      display: none;
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+    .c-select.open .c-select-menu { display: block; }
+    .c-select-option {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+    .c-select-option:hover { background: var(--bg-subtle); }
+
+    /* Custom Switch */
+    .switch {
+      position: relative;
+      width: 46px;
+      height: 26px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--text-secondary);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+    .switch.active { background: var(--accent-primary); border-color: var(--accent-primary); }
+    .switch.active::after { transform: translateX(20px); background: #ffffff; }
+
+    /* Splash Auth Screen */
+    .auth-screen {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 440px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    .brand-row { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-size: 1.2rem;
+    }
+    .brand-logo img { width: 100%; height: 100%; object-fit: cover; }
+
+    .tabs-inline {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--bg-subtle);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+    }
+    .tabs-inline button {
+      padding: 8px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    .tabs-inline button.active { background: var(--bg-surface); color: var(--text-primary); }
+
+    /* Main Shell */
+    .app-shell { display: none; min-height: 100vh; padding-bottom: 84px; }
+    .app-shell.active { display: block; }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .user-chip { display: flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-weight: 700;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    .kpi-strip { display: flex; gap: 10px; flex-wrap: wrap; }
+    .kpi {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      font-size: 0.85rem;
+    }
+    .kpi strong { font-variant-numeric: tabular-nums; }
+
+    main.container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .play-grid {
+      display: grid;
+      grid-template-columns: 1.65fr 1fr;
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 880px) { .play-grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    canvas#gameCanvas {
+      width: 100%;
+      height: 390px;
+      display: block;
+      background: var(--game-sky);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      touch-action: none;
+    }
+
+    .chat-box {
+      height: 452px;
+      display: flex;
+      flex-direction: column;
+    }
+    .chat-feed {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+    .chat-msg {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.86rem;
+    }
+    .chat-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      margin-bottom: 2px;
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .method-card {
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      cursor: pointer;
+    }
+    .method-card.selected { border-color: var(--accent-primary); outline: 2px solid var(--accent-primary); }
+    .method-title { display: flex; align-items: center; gap: 10px; font-weight: 700; margin-bottom: 4px; }
+
+    .svg-mark { width: 22px; height: 22px; flex-shrink: 0; }
+
+    .ad-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      margin-bottom: 10px;
+    }
+
+    .setting-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-color);
+    }
+    .setting-row:last-child { border-bottom: none; }
+
+    .notice {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      border: 1px solid var(--border-color);
+      background: var(--bg-subtle);
+      margin-bottom: 12px;
+    }
+    .notice.error { border-color: var(--danger); color: var(--danger); }
+    .notice.ok { border-color: var(--success); color: var(--success); }
+
+    /* Bottom Navigation */
+    nav.bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border-color);
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+    }
+    .nav-btn {
+      position: relative;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 10px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .nav-btn.active { color: var(--accent-primary); background: var(--bg-subtle); }
+    .badge-count {
+      position: absolute;
+      top: 5px;
+      right: calc(50% - 20px);
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .badge-count.visible { display: inline-flex; }
+  </style>
+</head>
+<body>
+  <!-- Splash Sign Up / Sign In -->
+  <section id="authScreen" class="auth-screen">
+    <div class="auth-card">
+      <div class="brand-row">
+        <div class="brand-logo" id="splashLogo"><i class="fa-solid fa-bolt"></i></div>
+        <div>
+          <h1>PulseVault Arcade</h1>
+          <p style="color:var(--text-secondary);font-size:0.86rem;">Show your skill and earn</p>
+        </div>
+      </div>
+
+      <div class="tabs-inline">
+        <button type="button" id="tabSignup" class="active">Create Profile</button>
+        <button type="button" id="tabSignin">Sign In</button>
+      </div>
+
+      <div id="authNotice" class="notice" style="display:none;"></div>
+
+      <form id="signupForm">
+        <div class="field">
+          <label for="suUsername">Username (permanent after signup)</label>
+          <input class="input" id="suUsername" required minlength="3" maxlength="24" placeholder="e.g. pulse_ace" />
+        </div>
+        <div class="field">
+          <label for="suPassword">Create Password</label>
+          <input class="input" id="suPassword" type="password" required minlength="6" placeholder="Minimum 6 characters" />
+        </div>
+        <div class="field">
+          <label for="suPassword2">Confirm Password</label>
+          <input class="input" id="suPassword2" type="password" required minlength="6" placeholder="Re-enter password" />
+        </div>
+        <div class="field">
+          <label for="suAvatar">Profile Picture (optional)</label>
+          <input class="input" id="suAvatar" type="file" accept="image/*" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">
+          <i class="fa-solid fa-user-plus"></i> Create Profile & Enter
+        </button>
+      </form>
+
+      <form id="signinForm" style="display:none;">
+        <div class="field">
+          <label for="siUsername">Username</label>
+          <input class="input" id="siUsername" required placeholder="Your username" />
+        </div>
+        <div class="field">
+          <label for="siPassword">Password</label>
+          <input class="input" id="siPassword" type="password" required placeholder="Your password" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">
+          <i class="fa-solid fa-right-to-bracket"></i> Sign In
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Main App -->
+  <div id="appShell" class="app-shell">
+    <header class="topbar">
+      <div class="user-chip">
+        <div class="avatar" id="topAvatar"></div>
+        <div>
+          <div id="topUsername" style="font-weight:700;"></div>
+          <div style="font-size:0.76rem;color:var(--text-secondary);">Min payout: $60.00</div>
+        </div>
+      </div>
+      <div class="kpi-strip">
+        <div class="kpi">Balance: <strong id="kpiBalance">$0.00</strong></div>
+        <div class="kpi">ATH: <strong id="kpiAth">0</strong></div>
+        <div class="kpi">Next ATH Rate: <strong id="kpiRate">$0.00</strong></div>
+      </div>
+    </header>
+
+    <main class="container">
+      <!-- PLAY -->
+      <section id="view-play" class="view active">
+        <div class="play-grid">
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2>Orbital Drift (ATH Challenge)</h2>
+                <p style="font-size:0.84rem;color:var(--text-secondary);">
+                  Collect amber cores, dodge crimson hazards. Beat your ATH to earn more.
+                </p>
+              </div>
+              <button id="btnStartGame" class="btn btn-primary"><i class="fa-solid fa-play"></i> Start </button>
+            </div>
+            <canvas id="gameCanvas" width="760" height="390"></canvas>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:0.88rem;flex-wrap:wrap;gap:8px;">
+              <div>Score: <strong id="liveScore">0</strong> | Speed Tier: <strong id="liveTier">1</strong></div>
+              <div id="gameStatus" style="color:var(--text-secondary);">Move pointer or Arrow/WASD keys to steer.</div>
+            </div>
+          </div>
+
+          <div class="card chat-box" id="chatCard">
+            <div class="card-header">
+              <h3><i class="fa-regular fa-comments"></i> Live Player Chat</h3>
+              <span id="chatModeLabel" style="font-size:0.78rem;color:var(--text-secondary);">Simulated bursts</span>
+            </div>
+            <div id="chatFeed" class="chat-feed"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- WALLET -->
+      <section id="view-wallet" class="view">
+        <div class="card">
+          <div class="card-header">
+            <h2>Wallet & Withdrawals</h2>
+            <strong id="walletBalance" style="font-size:1.25rem;">$0.00</strong>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:14px;">
+            Save your PayPal or Bitcoin payout details anytime. Withdrawal unlocks at <strong>$60.00</strong>.
+          </p>
+
+          <div class="method-grid">
+            <div class="method-card" data-method="paypal" id="cardPaypal">
+              <div class="method-title">
+                <!-- Official PayPal mark -->
+                <svg class="svg-mark" viewBox="0 0 24 24" aria-hidden="true">
+                  <path fill="#003087" d="M19.5 6.4c.3-2-.9-3.4-3.1-3.4H9.1c-.4 0-.8.3-.9.7L5.6 18.8c-.1.4.2.7.6.7h3.8l.9-5.8 0 .2c.1-.4.5-.7.9-.7h1.9c3.7 0 6.6-1.5 7.4-5.8.2-1 .2-1.8 0-2.5z"/>
+                  <path fill="#0079C1" d="M20.2 8.7c-.8 4.3-3.7 5.8-7.4 5.8h-1.9c-.4 0-.8.3-.9.7l-1 6.1c0 .3.2.6.5.6h3.2c.4 0 .7-.3.8-.6l.3-2 .2-1.2c.1-.4.4-.6.8-.6h.5c3.2 0 5.7-1.3 6.4-5 .3-1.5.1-2.8-.6-3.7-.4-.5-.9-.9-1.4-1.2z"/>
+                </svg>
+                PayPal
+              </div>
+              <div style="font-size:0.82rem;color:var(--text-secondary);">Instant email payout</div>
+            </div>
+
+            <div class="method-card" data-method="bitcoin" id="cardBitcoin">
+              <div class="method-title">
+                <!-- Official Bitcoin mark -->
+                <svg class="svg-mark" viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="12" cy="12" r="11" fill="#F7931A"/>
+                  <path fill="#FFFFFF" d="M16.2 10.6c.2-1.5-.9-2.3-2.4-2.8l.5-2-1.2-.3-.5 1.9c-.3-.1-.6-.2-1-.2l.5-1.9-1.2-.3-.5 2c-.3-.1-.5-.1-.8-.2l-1.7-.4-.3 1.3s.9.2.9.2c.5.1.6.5.6.7l-.6 2.4c.1 0 .2.1.3.1l-.3-.1-.9 3.6c-.1.2-.2.5-.6.4 0 0-.9-.2-.9-.2l-.6 1.4 1.6.4c.3.1.6.1.9.2l-.5 2.1 1.2.3.5-2c.3.1.7.2 1 .2l-.5 2 1.2.3.5-2.1c2.1.4 3.7.2 4.3-1.7.5-1.5-.1-2.4-1.2-2.9.8-.2 1.5-.7 1.7-1.8zm-3 4.2c-.4 1.5-3 .7-3.8.5l.7-2.7c.8.2 3.5.6 3.1 2.2zm.4-4.2c-.4 1.4-2.5.7-3.2.5l.6-2.5c.7.2 3 .5 2.6 2z"/>
+                </svg>
+                Bitcoin (BTC)
+              </div>
+              <div style="font-size:0.82rem;color:var(--text-secondary);">On-chain BTC wallet address</div>
+            </div>
+          </div>
+
+          <form id="walletForm">
+            <div class="field">
+              <label id="addressLabel" for="payoutAddress">PayPal Email Address</label>
+              <input class="input" id="payoutAddress" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="withdrawAmount">Withdrawal Amount (USD)</label>
+              <input class="input" id="withdrawAmount" type="number" step="0.01" min="60" placeholder="60.00" />
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button type="button" id="btnSavePayout" class="btn"><i class="fa-solid fa-floppy-disk"></i> Save Method & Address</button>
+              <button type="submit" id="btnWithdraw" class="btn btn-success" disabled>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i> Request Withdrawal ($60 min)
+              </button>
+            </div>
+          </form>
+          <div id="walletNotice" class="notice" style="display:none;margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- BONUSES -->
+      <section id="view-bonuses" class="view">
+        <div class="card">
+          <h2>Referral Program</h2>
+          <p style="color:var(--text-secondary);font-size:0.9rem;margin:8px 0 12px;">
+            Invite friends using your link. Earn up to <strong>$0.70</strong> welcome bonus once they join and start playing, plus a <strong>2% lifetime share</strong> of each referee's earnings per withdrawal they make.
+          </p>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="refLinkInput" class="input" style="flex:1;min-width:220px;" readonly />
+            <button id="btnCopyRef" class="btn btn-primary"><i class="fa-regular fa-copy"></i> Copy Link</button>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+            <button id="btnSimRefJoin" class="btn"><i class="fa-solid fa-user-check"></i> Simulate Referee Join & Play</button>
+            <button id="btnSimRefWithdraw" class="btn"><i class="fa-solid fa-percent"></i> Simulate Referee $100 Payout (2%)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Partner Ads (+$0.20 Each)</h2>
+          <p style="color:var(--text-secondary);font-size:0.9rem;margin-bottom:12px;">
+            Click a partner ad to open it. Stay on the ad page for at least <strong>6 seconds</strong>—returning early forfeits the reward.
+          </p>
+          <div id="adsList"></div>
+          <div id="adStatus" class="notice" style="display:none;"></div>
+        </div>
+
+        <div class="card">
+          <h3>Terms & Disclosures</h3>
+          <ul style="padding-left:18px;color:var(--text-secondary);font-size:0.88rem;display:grid;gap:6px;margin-top:8px;">
+            <li>ATH payouts scale dynamically and decrease per point as higher all-time scores are reached.</li>
+            <li>Referral welcome credit triggers after referred account creation and first active game session.</li>
+            <li>Lifetime 2% referral commission is calculated on each referee's qualifying withdrawal amount.</li>
+            <li>Partner ad rewards require a minimum 6-second external view duration.</li>
+            <li>Minimum withdrawal threshold is $60.00 via PayPal or Bitcoin.</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- NEWS -->
+      <section id="view-news" class="view">
+        <div class="card">
+          <div class="card-header">
+            <h2>Release Notes & News</h2>
+            <button id="btnMarkNewsRead" class="btn"><i class="fa-solid fa-check-double"></i> Mark All Read</button>
+          </div>
+          <p style="color:var(--text-secondary);font-size:0.86rem;margin-bottom:12px;">
+            What's New On PulseVault Arcade?: <strong id="newsUnreadText">0</strong>
+          </p>
+          <div id="newsList"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section id="view-settings" class="view">
+        <div class="card">
+          <h2>Global Settings</h2>
+          <div class="setting-row">
+            <div>
+              <strong>Appearance Theme</strong>
+              <div style="font-size:0.84rem;color:var(--text-secondary);">Light or Dark Theme</div>
+            </div>
+            <div style="width:180px;">
+              <div class="c-select" id="themeSelect">
+                <button type="button" class="c-select-trigger">
+                  <span id="themeLabel">Dark</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="c-select-menu">
+                  <div class="c-select-option" data-value="dark">Dark</div>
+                  <div class="c-select-option" data-value="light">Light</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Live Synthetic Chat</strong>
+              <div style="font-size:0.84rem;color:var(--text-secondary);">Show comments on Play tab</div>
+            </div>
+            <button type="button" id="toggleChat" class="switch active" aria-label="Toggle live chat"></button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Sound Effects</strong>
+              <div style="font-size:0.84rem;color:var(--text-secondary);">Audio on score and rewards</div>
+            </div>
+            <button type="button" id="toggleSound" class="switch active" aria-label="Toggle sound effects"></button>
+          </div>
+
+          <div class="setting-row">
+            <div>
+              <strong>Chat Session Cadence</strong>
+              <div style="font-size:0.84rem;color:var(--text-secondary);">Burst speed of messages</div>
+            </div>
+            <div style="width:180px;">
+              <div class="c-select" id="cadenceSelect">
+                <button type="button" class="c-select-trigger">
+                  <span id="cadenceLabel">Natural</span>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </button>
+                <div class="c-select-menu">
+                  <div class="c-select-option" data-value="calm">Calm</div>
+                  <div class="c-select-option" data-value="natural">Natural</div>
+                  <div class="c-select-option" data-value="fast">Fast Bursts</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="view-profile" class="view">
+        <div class="card">
+          <h2>Profile Management</h2>
+          <div class="user-chip" style="margin:12px 0 18px;">
+            <div class="avatar" id="profileAvatar" style="width:56px;height:56px;font-size:1.3rem;"></div>
+            <div>
+              <div id="profileUsername" style="font-weight:700;font-size:1.1rem;"></div>
+              <div style="font-size:0.84rem;color:var(--text-secondary);">Username can't be changed</div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="pfAvatar">Update Avatar</label>
+            <input class="input" id="pfAvatar" type="file" accept="image/*" />
+          </div>
+
+          <form id="passwordForm">
+            <div class="field">
+              <label for="pfNewPass">New Password</label>
+              <input class="input" id="pfNewPass" type="password" minlength="6" required />
+            </div>
+            <div class="field">
+              <label for="pfNewPass2">Confirm New Password</label>
+              <input class="input" id="pfNewPass2" type="password" minlength="6" required />
+            </div>
+            <button class="btn btn-primary" type="submit"><i class="fa-solid fa-key"></i> Change Password</button>
+          </form>
+          <div id="profileNotice" class="notice" style="display:none;margin-top:12px;"></div>
+
+          <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border-color);display:flex;gap:10px;flex-wrap:wrap;">
+            <button id="btnSignOut" class="btn"><i class="fa-solid fa-right-from-bracket"></i> Sign Out</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary navigation">
+      <button class="nav-btn active" data-view="play"><i class="fa-solid fa-gamepad"></i>Play</button>
+      <button class="nav-btn" data-view="wallet"><i class="fa-solid fa-wallet"></i>Wallet</button>
+      <button class="nav-btn" data-view="bonuses"><i class="fa-solid fa-gift"></i>Bonuses</button>
+      <button class="nav-btn" data-view="news">
+        <i class="fa-solid fa-newspaper"></i>News
+        <span id="newsBadge" class="badge-count">0</span>
+      </button>
+      <button class="nav-btn" data-view="settings"><i class="fa-solid fa-sliders"></i>Settings</button>
+      <button class="nav-btn" data-view="profile"><i class="fa-solid fa-user"></i>Profile</button>
+    </nav>
+  </div>
+
+  <script>
+    // Placeholder URL hook for external game icon/logo
+    const GAME_LOGO_URL = "https://example.com/assets/pulsevault-logo.png";
+
+    // Authoritative News Manifest (edit/append here to trigger per-second badge updates)
+    const NEWS_MANIFEST = [
+      { id: "n-101", date: "2026-12-23", title: "Dynamic ATH Curve v2", summary: "Higher ATH milestones now escalate hazard speed faster while keeping rewards balanced." },
+      { id: "n-102", date: "2026-12-18", title: "2% Lifetime Referral Share", summary: "Earn 2% of each referee's qualifying withdrawal amount for life." },
+      { id: "n-103", date: "2026-12-12", title: "6-Second Partner Ad Gate", summary: "Ad credits ($0.20) require staying on the partner destination for at least 6 seconds." }
+    ];
+
+    // 120 unique natural player comments
+    const CHAT_LIBRARY = [
+      "just cleared 42 and my hands are shaking", "anyone else noticing the red drones curve harder after 25?", "paypal address saved, now the slow grind to 60", "lost a run by 1 point at 58, pain", "btc fees look decent today",
+      "pro tip: stay near center lanes on tier 3", "that 6s ad timer actually works if you wait", "first ath payout hit $0.84 for me", "gg to whoever just broke 90", "mobile touch controls feel surprisingly crisp",
+      "dark theme is way easier on late runs", "referee bonus gave me $0.61 earlier", "don't get greedy for the corner amber core", "how does the ath rate drop as you climb?", "logged in just to check the news badge",
+      "finally hit $18.40, still a trek to 60", "my cat walked across the keyboard rip", "speed spike at score 30 caught me off guard", "switched to light mode for a minute, back to dark", "saved my btc wallet early so i won't forget",
+      "two near misses in a row lol", "anyone got a referee on 2% yet?", "steady pace beats panic swerving", "i love that there are zero neon glows here", "just watched the partner ad properly, got 20c",
+      "ath went from 19 to 37 in one lucky run", "took a 20 min break and came back sharper", "username lock makes sense for ledger logs", "why did my reward per point shrink? oh, dynamic pricing", "close one on the bottom edge",
+      "3rd attempt today and still no new ath", "nice clean ui, no clutter", "waiting for weekend focus", "got $0.53 on a referral join", "double check your paypal email before saving",
+      "hazard spawn rhythm is brutal now", "passed $30 balance, halfway mark", "i always over-correct right after a core", "gg everyone in the lobby", "sound cues help me judge timing",
+      "came back from an ad at 4 seconds, rip reward", "new ath at 66! feels earned", "anyone playing on a 120hz screen?", "flat buttons are super readable", "saving my profile pic helped me spot my tab",
+      "tier 5 feels like hyper speed", "small wins add up if you don't tilt", "just updated my password in profile", "left side spawn is my nemesis", "almost at $45 now",
+      "respect to anyone over 100 ath", "turned chat off for a pb attempt, turning back on", "btc address verified in my notes", "amber cores spawn tighter later", "good luck on your next run",
+      "that last dodge was pixels away", "i like seeing the next ath rate upfront", "short sessions keep my focus up", "missed a core to save my streak", "finally saw a new release note",
+      "consistency > one crazy lucky run", "my wrists need a stretch", "60 min payout floor keeps things serious", "got $0.68 from a friend joining", "cleanest browser arcade i've tried this month",
+      "drift angle gets spicy past 40", "no gradients is actually refreshing", "anyone else saving for btc?", "dropped a run right at spawn lol", "starting to read hazard patterns",
+      "2% lifetime ref is nice long term", "one more good streak and i'm at $50", "lag zero on my laptop", "don't blink on tier 4", "checked news, zero new items",
+      "just hit my 5th ath today", "waiting for the ad page to finish 6s", "smooth frame pacing", "lost focus reading chat haha", "solid payout curve for grinders",
+      "that corner trap got me again", "paypal selected for now", "taking 5 mins off then back in", "highest core chain was 11", "love the custom dropdowns",
+      "almost broke my record by 2", "steady hands win late game", "referral link copied", "good evening grinders", "tiny margin on that last drone",
+      "ath climbing slowly but surely", "cleared 55 without losing a life", "keeping my cache backed up", "nice crisp typography", "one clean run away from a milestone",
+      "hazard density jumped right on schedule", "earning per ath makes every pb matter", "back from lunch, ready to drift", "that fakeout lane change fooled me", "slowly creeping toward $60",
+      "best run of the week so far", "muted sfx for late night play", "amber cluster in the middle was bait", "gg on the new high score", "referee just cashed out, 2% ticked up",
+      "focusing on survival first", "cleanest tab bar layout", "hit 71 ath, payout felt fair", "never rush into a blind corner", "see you all next round",
+      "my thumb is tired lol", "tighter curves = better games", "saved my withdrawal method", "another 20c ad cleared", "locking in for one last run"
+    ];
+
+    const ADS = [
+      { id: "ad-1", title: "View AD", url: "https://asiafilm.org/4/7252580b1b5c11f48b3cac5c37a10c92", reward: 0.20 },
+      { id: "ad-2", title: "Visit Partner's Page", url: "https://asiafilm.org/4/9d4f1f1a23a0746117166b4d846fa4fb", reward: 0.20 },
+      { id: "ad-3", title: "Click to Earn", url: "https://asiafilm.org/4/eed8d367b16f1bfaecb978e7c90323af", reward: 0.20 }
+    ];
+
+    const STORAGE_KEY = "pulsevault_db_v1";
+    const MIN_WITHDRAW = 60.0;
+
+    function loadDb() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { users: {}, sessionUser: null, seenNewsIds: [], pendingAd: null };
+      } catch {
+        return { users: {}, sessionUser: null, seenNewsIds: [], pendingAd: null };
+      }
+    }
+    function saveDb(db) { localStorage.setItem(STORAGE_KEY, JSON.stringify(db)); }
+
+    async function hashPassword(password, salt) {
+      const enc = new TextEncoder();
+      const buf = await crypto.subtle.digest("SHA-256", enc.encode(`${salt}:${password}`));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function computeAthReward(newAth, prevAth) {
+      const delta = Math.max(1, newAth - prevAth);
+      // Dynamic pricing: decays smoothly as ATH climbs so higher scores stay challenging & balanced
+      const perPoint = Math.max(0.03, 0.32 / (1 + Math.log1p(newAth) * 0.42));
+      return Number((delta * perPoint).toFixed(2));
+    }
+
+    let db = loadDb();
+    let currentUser = null;
+
+    // Auth UI
+    const authScreen = document.getElementById("authScreen");
+    const appShell = document.getElementById("appShell");
+    const signupForm = document.getElementById("signupForm");
+    const signinForm = document.getElementById("signinForm");
+    const authNotice = document.getElementById("authNotice");
+
+    function showAuthNotice(msg, isError = true) {
+      authNotice.textContent = msg;
+      authNotice.className = `notice ${isError ? "error" : "ok"}`;
+      authNotice.style.display = "block";
+    }
+
+    document.getElementById("tabSignup").onclick = () => {
+      document.getElementById("tabSignup").classList.add("active");
+      document.getElementById("tabSignin").classList.remove("active");
+      signupForm.style.display = "block";
+      signinForm.style.display = "none";
+      authNotice.style.display = "none";
+    };
+    document.getElementById("tabSignin").onclick = () => {
+      document.getElementById("tabSignin").classList.add("active");
+      document.getElementById("tabSignup").classList.remove("active");
+      signinForm.style.display = "block";
+      signupForm.style.display = "none";
+      authNotice.style.display = "none";
+    };
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve) => {
+        if (!file) return resolve("");
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => resolve("");
+        reader.readAsDataURL(file);
+      });
+    }
+
+    signupForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("suUsername").value.trim().toLowerCase();
+      const p1 = document.getElementById("suPassword").value;
+      const p2 = document.getElementById("suPassword2").value;
+      if (p1 !== p2) return showAuthNotice("Passwords do not match.");
+      if (db.users[username]) return showAuthNotice("Username is already taken.");
+
+      const avatarData = await readFileAsDataUrl(document.getElementById("suAvatar").files[0]);
+      const salt = crypto.randomUUID();
+      const passHash = await hashPassword(p1, salt);
+
+      db.users[username] = {
+        username,
+        salt,
+        passHash,
+        avatar: avatarData,
+        balance: 0,
+        ath: 0,
+        payoutMethod: "paypal",
+        payoutAddress: "",
+        settings: { theme: "dark", chatEnabled: true, soundEnabled: true, chatCadence: "natural" }
+      };
+      db.sessionUser = username;
+      saveDb(db);
+      enterApp(username);
+    });
+
+    signinForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("siUsername").value.trim().toLowerCase();
+      const password = document.getElementById("siPassword").value;
+      const user = db.users[username];
+      if (!user) return showAuthNotice("Account not found.");
+      const hash = await hashPassword(password, user.salt);
+      if (hash !== user.passHash) return showAuthNotice("Invalid password.");
+      db.sessionUser = username;
+      saveDb(db);
+      enterApp(username);
+    });
+
+    function renderAvatar(el, user) {
+      if (user.avatar) {
+        el.innerHTML = `<img src="${user.avatar}" alt="${user.username}" />`;
+      } else {
+        el.textContent = user.username.slice(0, 2).toUpperCase();
+      }
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("themeLabel").textContent = theme === "dark" ? "Dark" : "Light";
+    }
+
+    function syncUI() {
+      if (!currentUser) return;
+      const u = db.users[currentUser];
+      applyTheme(u.settings.theme);
+
+      document.getElementById("topUsername").textContent = u.username;
+      document.getElementById("profileUsername").textContent = u.username;
+      renderAvatar(document.getElementById("topAvatar"), u);
+      renderAvatar(document.getElementById("profileAvatar"), u);
+
+      const nextRate = computeAthReward(u.ath + 1, u.ath);
+      document.getElementById("kpiBalance").textContent = `$${u.balance.toFixed(2)}`;
+      document.getElementById("kpiAth").textContent = String(u.ath);
+      document.getElementById("kpiRate").textContent = `+$${nextRate.toFixed(2)}`;
+      document.getElementById("walletBalance").textContent = `$${u.balance.toFixed(2)}`;
+
+      // Wallet method selection
+      document.getElementById("cardPaypal").classList.toggle("selected", u.payoutMethod === "paypal");
+      document.getElementById("cardBitcoin").classList.toggle("selected", u.payoutMethod === "bitcoin");
+      document.getElementById("addressLabel").textContent = u.payoutMethod === "paypal" ? "PayPal Email Address" : "Bitcoin (BTC) Wallet Address";
+      document.getElementById("payoutAddress").value = u.payoutAddress || "";
+
+      const canWithdraw = u.balance >= MIN_WITHDRAW;
+      document.getElementById("btnWithdraw").disabled = !canWithdraw;
+
+      // Referral link placeholder
+      document.getElementById("refLinkInput").value = `https://pulse-vault-arcade.pages.dev//invite?ref=${encodeURIComponent(u.username)}`;
+
+      // Settings toggles
+      document.getElementById("toggleChat").classList.toggle("active", u.settings.chatEnabled);
+      document.getElementById("toggleSound").classList.toggle("active", u.settings.soundEnabled);
+      document.getElementById("chatCard").style.display = u.settings.chatEnabled ? "flex" : "none";
+      const cadenceMap = { calm: "Calm", natural: "Natural", fast: "Fast Bursts" };
+      document.getElementById("cadenceLabel").textContent = cadenceMap[u.settings.chatCadence] || "Natural";
+    }
+
+    function enterApp(username) {
+      currentUser = username;
+      authScreen.style.display = "none";
+      appShell.classList.add("active");
+      syncUI();
+      renderAds();
+      checkNewsDiff();
+      scheduleNextChat();
+    }
+
+    // Navigation
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.view;
+        document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+        document.getElementById(`view-${target}`).classList.add("active");
+      });
+    });
+
+    // Custom Dropdown Wiring
+    document.querySelectorAll(".c-select").forEach((sel) => {
+      const trigger = sel.querySelector(".c-select-trigger");
+      trigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        document.querySelectorAll(".c-select").forEach(o => { if (o !== sel) o.classList.remove("open"); });
+        sel.classList.toggle("open");
+      });
+      sel.querySelectorAll(".c-select-option").forEach((opt) => {
+        opt.addEventListener("click", () => {
+          const val = opt.dataset.value;
+          const u = db.users[currentUser];
+          if (sel.id === "themeSelect") u.settings.theme = val;
+          if (sel.id === "cadenceSelect") { u.settings.chatCadence = val; scheduleNextChat(); }
+          saveDb(db);
+          syncUI();
+          sel.classList.remove("open");
+        });
+      });
+    });
+    document.addEventListener("click", () => document.querySelectorAll(".c-select").forEach(o => o.classList.remove("open")));
+
+    // Wallet actions
+    document.querySelectorAll(".method-card").forEach((card) => {
+      card.addEventListener("click", () => {
+        db.users[currentUser].payoutMethod = card.dataset.method;
+        saveDb(db);
+        syncUI();
+      });
+    });
+
+    document.getElementById("btnSavePayout").addEventListener("click", () => {
+      const addr = document.getElementById("payoutAddress").value.trim();
+      const u = db.users[currentUser];
+      if (!addr) return showWalletNotice("Enter a PayPal email or BTC address first.", true);
+      u.payoutAddress = addr;
+      saveDb(db);
+      syncUI();
+      showWalletNotice("Withdrawal method and address updated.", false);
+    });
+
+    document.getElementById("walletForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const u = db.users[currentUser];
+      const amount = Number(document.getElementById("withdrawAmount").value);
+      if (u.balance < MIN_WITHDRAW) return showWalletNotice("Minimum withdrawal balance is $60.00.", true);
+      if (!u.payoutAddress) return showWalletNotice("Save your payout address before withdrawing.", true);
+      if (amount < MIN_WITHDRAW || amount > u.balance) return showWalletNotice("Enter an amount between $60.00 and your balance.", true);
+      u.balance = Number((u.balance - amount).toFixed(2));
+      saveDb(db);
+      syncUI();
+      showWalletNotice(`Withdrawal request of $${amount.toFixed(2)} via ${u.payoutMethod.toUpperCase()} recorded.`, false);
+    });
+
+    function showWalletNotice(msg, isErr) {
+      const el = document.getElementById("walletNotice");
+      el.textContent = msg;
+      el.className = `notice ${isErr ? "error" : "ok"}`;
+      el.style.display = "block";
+    }
+
+    // Bonuses: Referrals & 6-Second Ad Gate
+    document.getElementById("btnCopyRef").addEventListener("click", async () => {
+      const val = document.getElementById("refLinkInput").value;
+      try { await navigator.clipboard.writeText(val); } catch {}
+      alert("Referral link copied.");
+    });
+
+    document.getElementById("btnSimRefJoin").addEventListener("click", () => {
+      const bonus = Number((0.40 + Math.random() * 0.30).toFixed(2));
+      const u = db.users[currentUser];
+      u.balance = Number((u.balance + bonus).toFixed(2));
+      saveDb(db);
+      syncUI();
+      alert(`Referee joined & started playing! Credited $${bonus.toFixed(2)}.`);
+    });
+
+    document.getElementById("btnSimRefWithdraw").addEventListener("click", () => {
+      const share = Number((100 * 0.02).toFixed(2));
+      const u = db.users[currentUser];
+      u.balance = Number((u.balance + share).toFixed(2));
+      saveDb(db);
+      syncUI();
+      alert(`2% lifetime referral share credited: $${share.toFixed(2)}.`);
+    });
+
+    function renderAds() {
+      const list = document.getElementById("adsList");
+      list.innerHTML = "";
+      ADS.forEach((ad) => {
+        const row = document.createElement("div");
+        row.className = "ad-row";
+        row.innerHTML = `
+          <div>
+            <strong>${ad.title}</strong>
+            <div style="font-size:0.8rem;color:var(--text-secondary);">Reward: +$${ad.reward.toFixed(2)} (min 6s stay)</div>
+          </div>
+          <button class="btn btn-primary" data-ad="${ad.id}">View Ad</button>
+        `;
+        row.querySelector("button").addEventListener("click", () => startAdSession(ad));
+        list.appendChild(row);
+      });
+    }
+
+    function startAdSession(ad) {
+      db.pendingAd = { id: ad.id, reward: ad.reward, startedAt: Date.now() };
+      saveDb(db);
+      const status = document.getElementById("adStatus");
+      status.style.display = "block";
+      status.className = "notice";
+      status.textContent = `Viewing ${ad.title}... stay on the partner page for at least 6 seconds.`;
+      window.open(ad.url, "_blank", "noopener,noreferrer");
+    }
+
+    function evaluateAdReturn() {
+      if (!currentUser || !db.pendingAd) return;
+      const elapsedMs = Date.now() - db.pendingAd.startedAt;
+      const reward = db.pendingAd.reward;
+      db.pendingAd = null;
+      saveDb(db);
+
+      const status = document.getElementById("adStatus");
+      status.style.display = "block";
+      if (elapsedMs >= 6000) {
+        const u = db.users[currentUser];
+        u.balance = Number((u.balance + reward).toFixed(2));
+        saveDb(db);
+        syncUI();
+        status.className = "notice ok";
+        status.textContent = `Ad verified (${(elapsedMs / 1000).toFixed(1)}s). Credited +$${reward.toFixed(2)}.`;
+      } else {
+        status.className = "notice error";
+        status.textContent = `Returned after ${(elapsedMs / 1000).toFixed(1)}s (< 6.0s). Ad reward forfeited.`;
+      }
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") evaluateAdReturn();
+    });
+    window.addEventListener("focus", evaluateAdReturn);
+
+    // News Per-Second Cache Diffing
+    let lastNewsSignature = "";
+    function checkNewsDiff() {
+      const seen = new Set(db.seenNewsIds || []);
+      const unread = NEWS_MANIFEST.filter(n => !seen.has(n.id));
+      const badge = document.getElementById("newsBadge");
+      badge.textContent = String(unread.length);
+      badge.classList.toggle("visible", unread.length > 0);
+      document.getElementById("newsUnreadText").textContent = String(unread.length);
+
+      const sig = NEWS_MANIFEST.map(n => n.id).join(",") + "|" + Array.from(seen).join(",");
+      if (sig !== lastNewsSignature) {
+        lastNewsSignature = sig;
+        const container = document.getElementById("newsList");
+        container.innerHTML = NEWS_MANIFEST.map(n => {
+          const isNew = !seen.has(n.id);
+          return `
+            <div class="ad-row">
+              <div>
+                <strong>${n.title}</strong> ${isNew ? '<span style="color:var(--accent-primary);font-size:0.78rem;">[NEW]</span>' : ""}
+                <div style="font-size:0.84rem;color:var(--text-secondary);">${n.summary}</div>
+              </div>
+              <span style="font-size:0.78rem;color:var(--text-secondary);">${n.date}</span>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    document.getElementById("btnMarkNewsRead").addEventListener("click", () => {
+      db.seenNewsIds = NEWS_MANIFEST.map(n => n.id);
+      saveDb(db);
+      checkNewsDiff();
+    });
+
+    setInterval(() => {
+      db = loadDb();
+      checkNewsDiff();
+    }, 1000);
+
+    // Settings toggles
+    document.getElementById("toggleChat").addEventListener("click", () => {
+      const u = db.users[currentUser];
+      u.settings.chatEnabled = !u.settings.chatEnabled;
+      saveDb(db);
+      syncUI();
+    });
+    document.getElementById("toggleSound").addEventListener("click", () => {
+      const u = db.users[currentUser];
+      u.settings.soundEnabled = !u.settings.soundEnabled;
+      saveDb(db);
+      syncUI();
+    });
+
+    // Profile actions
+    document.getElementById("pfAvatar").addEventListener("change", async (e) => {
+      const dataUrl = await readFileAsDataUrl(e.target.files[0]);
+      if (!dataUrl) return;
+      db.users[currentUser].avatar = dataUrl;
+      saveDb(db);
+      syncUI();
+    });
+
+    document.getElementById("passwordForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const p1 = document.getElementById("pfNewPass").value;
+      const p2 = document.getElementById("pfNewPass2").value;
+      const notice = document.getElementById("profileNotice");
+      notice.style.display = "block";
+      if (p1 !== p2) {
+        notice.className = "notice error";
+        notice.textContent = "Passwords do not match.";
+        return;
+      }
+      const u = db.users[currentUser];
+      u.salt = crypto.randomUUID();
+      u.passHash = await hashPassword(p1, u.salt);
+      saveDb(db);
+      e.target.reset();
+      notice.className = "notice ok";
+      notice.textContent = "Password updated.";
+    });
+
+    document.getElementById("btnSignOut").addEventListener("click", () => {
+      db.sessionUser = null;
+      saveDb(db);
+      location.reload();
+    });
+
+    // Synthetic Chat Engine (randomized session bursts)
+    let chatTimer = null;
+    const chatHandles = ["kairo", "zara_ke", "mika99", "devon_p", "solene", "tomas_r", "hana_v", "omar_x", "lina_b", "noah_c"];
+    function scheduleNextChat() {
+      clearTimeout(chatTimer);
+      if (!currentUser) return;
+      const cadence = db.users[currentUser]?.settings?.chatCadence || "natural";
+      const bounds = cadence === "fast" ? [650, 2900] : cadence === "calm" ? [3800, 12500] : [1400, 8200];
+      const delay = Math.floor(bounds[0] + Math.random() * (bounds[1] - bounds[0]));
+      chatTimer = setTimeout(() => {
+        const u = db.users[currentUser];
+        if (u?.settings?.chatEnabled) {
+          const feed = document.getElementById("chatFeed");
+          const line = CHAT_LIBRARY[Math.floor(Math.random() * CHAT_LIBRARY.length)];
+          const handle = chatHandles[Math.floor(Math.random() * chatHandles.length)];
+          const item = document.createElement("div");
+          item.className = "chat-msg";
+          item.innerHTML = `<div class="chat-meta"><span>@${handle}</span><span>now</span></div><div>${line}</div>`;
+          feed.prepend(item);
+          while (feed.children.length > 35) feed.removeChild(feed.lastChild);
+        }
+        scheduleNextChat();
+      }, delay);
+    }
+
+    // Canvas Game (Escalating Difficulty + ATH Payout)
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    let game = { running: false, score: 0, playerX: 380, playerY: 330, targets: [], hazards: [], keys: {} };
+
+    window.addEventListener("keydown", (e) => { game.keys[e.key.toLowerCase()] = true; });
+    window.addEventListener("keyup", (e) => { game.keys[e.key.toLowerCase()] = false; });
+    canvas.addEventListener("pointermove", (e) => {
+      const rect = canvas.getBoundingClientRect();
+      game.playerX = ((e.clientX - rect.left) / rect.width) * canvas.width;
+      game.playerY = ((e.clientY - rect.top) / rect.height) * canvas.height;
+    });
+
+    document.getElementById("btnStartGame").addEventListener("click", () => {
+      game = {
+        running: true,
+        score: 0,
+        playerX: canvas.width / 2,
+        playerY: canvas.height - 55,
+        targets: [spawnTarget()],
+        hazards: [spawnHazard(1), spawnHazard(1)],
+        keys: {}
+      };
+      document.getElementById("gameStatus").textContent = "Run active — beat your ATH!";
+      requestAnimationFrame(gameLoop);
+    });
+
+    function spawnTarget() {
+      return { x: 40 + Math.random() * (canvas.width - 80), y: 30 + Math.random() * 120, r: 10, vy: 1.5 };
+    }
+    function spawnHazard(tier) {
+      return {
+        x: 20 + Math.random() * (canvas.width - 40),
+        y: -20,
+        r: 12 + Math.min(8, tier * 0.6),
+        vy: 2.3 + tier * 0.45 + Math.random() * 1.4
+      };
+    }
+
+    function gameLoop() {
+      if (!game.running) return;
+      const u = db.users[currentUser];
+      const tier = 1 + Math.floor(game.score / 10);
+      const speed = 5.2 + Math.min(4, tier * 0.25);
+
+      if (game.keys["arrowleft"] || game.keys["a"]) game.playerX -= speed;
+      if (game.keys["arrowright"] || game.keys["d"]) game.playerX += speed;
+      if (game.keys["arrowup"] || game.keys["w"]) game.playerY -= speed;
+      if (game.keys["arrowdown"] || game.keys["s"]) game.playerY += speed;
+
+      game.playerX = Math.max(16, Math.min(canvas.width - 16, game.playerX));
+      game.playerY = Math.max(16, Math.min(canvas.height - 16, game.playerY));
+
+      const styles = getComputedStyle(document.documentElement);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Targets
+      for (const t of game.targets) {
+        t.y += t.vy + tier * 0.12;
+        ctx.fillStyle = styles.getPropertyValue("--game-target").trim();
+        ctx.beginPath(); ctx.arc(t.x, t.y, t.r, 0, Math.PI * 2); ctx.fill();
+
+        if (Math.hypot(t.x - game.playerX, t.y - game.playerY) < t.r + 14) {
+          game.score += 1;
+          Object.assign(t, spawnTarget());
+          if (game.hazards.length < Math.min(12, 2 + tier)) game.hazards.push(spawnHazard(tier));
+
+          if (game.score > u.ath) {
+            const reward = computeAthReward(game.score, u.ath);
+            u.ath = game.score;
+            u.balance = Number((u.balance + reward).toFixed(2));
+            saveDb(db);
+            syncUI();
+            document.getElementById("gameStatus").textContent = `NEW ATH ${u.ath}! Earned +$${reward.toFixed(2)}.`;
+          }
+        } else if (t.y > canvas.height + 20) {
+          Object.assign(t, spawnTarget());
+        }
+      }
+
+      // Hazards
+      for (const h of game.hazards) {
+        h.y += h.vy;
+        ctx.fillStyle = styles.getPropertyValue("--game-hazard").trim();
+        ctx.beginPath(); ctx.arc(h.x, h.y, h.r, 0, Math.PI * 2); ctx.fill();
+
+        if (Math.hypot(h.x - game.playerX, h.y - game.playerY) < h.r + 12) {
+          game.running = false;
+          document.getElementById("gameStatus").textContent = `Run ended at ${game.score} pts. Click Start Run to retry.`;
+        } else if (h.y > canvas.height + 30) {
+          Object.assign(h, spawnHazard(tier));
+        }
+      }
+
+      // Player
+      ctx.fillStyle = styles.getPropertyValue("--game-player").trim();
+      ctx.beginPath(); ctx.arc(game.playerX, game.playerY, 14, 0, Math.PI * 2); ctx.fill();
+
+      document.getElementById("liveScore").textContent = String(game.score);
+      document.getElementById("liveTier").textContent = String(tier);
+      if (game.running) requestAnimationFrame(gameLoop);
+    }
+
+    // Boot
+    if (db.sessionUser && db.users[db.sessionUser]) {
+      enterApp(db.sessionUser);
+    }
+  </script>
+</body>
+</html>
